@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { asset } from '../data/content';
-import { integrantes, modulos, pruebasIsmael } from '../data/pruebas';
+import { integrantes, modulos } from '../data/pruebas';
+import { DocxThumbnail, PdfThumbnail } from './FileThumbnail';
 
 const persona = Object.fromEntries(integrantes.map((p) => [p.id, p]));
 const esPrincipal = (m) => persona[m.responsable]?.principal === m.id;
+const evidenciasAceptacion = [
+  { file: 'IMG_8833.jpg', title: 'Evidencia de aceptación · 1', type: 'image' },
+  { file: 'IMG_8834.jpg', title: 'Evidencia de aceptación · 2', type: 'image' },
+  { file: 'documento-pruebas-aceptacion-firmado.pdf', title: 'Pruebas de aceptación firmadas', type: 'pdf' },
+];
 
 // Si en este tiempo no llega ni un byte, la conexión se da por caída
 const SIN_DATOS_MS = 30000;
@@ -131,7 +137,8 @@ export function TestsPage({ onOpen, filtroInicial }) {
   const lista = quien === 'todos'
     ? modulos
     : modulos.filter((m) => m.responsable === quien).sort((a, b) => esPrincipal(b) - esPrincipal(a));
-  const listos = modulos.filter((m) => m.pdf || m.docx).length;
+  const activos = modulos.filter((m) => !m.nombre.includes('Próximamente'));
+  const listos = activos.filter((m) => m.pdf || m.docx).length;
 
   const abrir = (m) => {
     const titulo = `Informe de pruebas · ${m.nombre}`;
@@ -148,7 +155,7 @@ export function TestsPage({ onOpen, filtroInicial }) {
           <h2>Informes de pruebas por módulo</h2>
           <p>
             Abre los informes disponibles o filtra por integrante.{' '}
-            <b className="tcount">{listos} de {modulos.length} listos</b>
+            <b className="tcount">{listos} de {activos.length} listos</b>
           </p>
         </div>
 
@@ -159,6 +166,9 @@ export function TestsPage({ onOpen, filtroInicial }) {
               {p.nombre.split(' ')[0]}
             </button>
           ))}
+          <button className={`tab ${quien === 'evidencias' ? 'is-active' : ''}`} onClick={() => setQuien('evidencias')}>
+            Evidencias
+          </button>
         </div>
 
         <div className="docs">
@@ -168,38 +178,45 @@ export function TestsPage({ onOpen, filtroInicial }) {
             file: 'docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx',
             download: 'docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx',
           })}>
-            <div className="doc__thumb"><span className="doc__icon">DOCX</span></div>
+            <div className="doc__thumb"><DocxThumbnail src={asset('docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx')} /></div>
             <div className="doc__body">
               <b>Plan de pruebas de aceptación</b>
               <small>Documento general · Equipo 8</small>
               <span className="doc__pills"><span className="pill pill--main">★ Aceptación</span><span className="pill pill--ok">Informe</span></span>
             </div>
           </button>
-          {quien === 'elias' && [['IMG_8833.jpg', 'Evidencia de aceptación · 1'], ['IMG_8834.jpg', 'Evidencia de aceptación · 2']].map(([file, title]) => (
+          {quien === 'evidencias' && evidenciasAceptacion.map(({ file, title, type }) => (
             <button key={file} className="doc card" onClick={() => onOpen({
               title,
-              type: 'image',
+              type,
               file: `docs/pruebas/evidencias/${file}`,
               download: `docs/pruebas/evidencias/${file}`,
             })}>
-              <div className="doc__thumb"><img src={asset(`docs/pruebas/evidencias/${file}`)} alt={title} loading="lazy" /></div>
+              <div className="doc__thumb">
+                {type === 'image' ? <img src={asset(`docs/pruebas/evidencias/${file}`)} alt={title} loading="lazy" /> : <PdfThumbnail src={asset(`docs/pruebas/evidencias/${file}`)} />}
+              </div>
               <div className="doc__body">
                 <b>{title}</b>
-                <small>Plan de pruebas de aceptación</small>
+                <small>Pruebas de aceptación · documento firmado</small>
                 <span className="doc__pills"><span className="pill pill--ok">Evidencia</span></span>
               </div>
             </button>
           ))}
-          {lista.map((m) => {
+          {quien !== 'evidencias' && lista.map((m) => {
             const listo = Boolean(m.pdf || m.docx);
             const disponible = listo || Boolean(m.plantilla);
+            const futuro = m.nombre.includes('Próximamente');
             return (
-              <button key={m.id} className={`doc card ${disponible ? '' : 'is-pending'} ${esPrincipal(m) ? 'is-main' : ''}`} disabled={!disponible} onClick={() => abrir(m)}>
+              <button key={m.id} className={`doc card ${disponible ? '' : 'is-pending'} ${futuro ? 'is-future' : ''} ${esPrincipal(m) ? 'is-main' : ''}`} disabled={!disponible} onClick={() => abrir(m)}>
                 <div className="doc__thumb">
                   {m.thumb ? (
                     <img src={asset(m.thumb)} alt={`Informe ${m.nombre}`} loading="lazy" />
+                  ) : m.pdf ? (
+                    <PdfThumbnail src={asset(m.pdf)} />
+                  ) : m.docx ? (
+                    <DocxThumbnail src={asset(m.docx)} />
                   ) : (
-                    <span className="doc__icon">{listo ? (m.pdf ? 'PDF' : 'DOCX') : m.plantilla ? 'DOCX' : 'TEST'}</span>
+                    <span className="doc__icon">{listo ? 'DOCX' : m.plantilla ? 'DOCX' : 'TEST'}</span>
                   )}
                 </div>
                 <div className="doc__body">
@@ -207,33 +224,13 @@ export function TestsPage({ onOpen, filtroInicial }) {
                   <small>{persona[m.responsable]?.nombre ?? 'Sin asignar'}</small>
                   <span className="doc__pills">
                     {esPrincipal(m) && <span className="pill pill--main">★ Principal</span>}
-                    <span className={`pill ${listo ? 'pill--ok' : ''}`}>{listo ? 'Informe' : m.plantilla ? 'Plantilla pendiente' : 'Pendiente'}</span>
+                    <span className={`pill ${listo ? 'pill--ok' : futuro ? 'pill--soon' : ''}`}>{listo ? 'Informe' : futuro ? 'Próximamente' : m.plantilla ? 'Plantilla pendiente' : 'Pendiente'}</span>
                   </span>
                 </div>
               </button>
             );
           })}
         </div>
-
-        {quien === 'todos' || quien === 'ismael' ? (
-          <section className="test-breakdown" aria-labelledby="desglose-ismael">
-            <div className="stitle stitle--compact">
-              <span>Desglose del informe</span>
-              <h3 id="desglose-ismael">Promociones · Ismael Torres</h3>
-              <p>El informe general queda separado por tipo de prueba para poder consultarlo o juntarlo después.</p>
-            </div>
-            <div className="test-breakdown__grid">
-              {pruebasIsmael.map((prueba) => (
-                <article key={prueba.id} className="test-card card">
-                  <span className="test-card__tool">{prueba.herramienta}</span>
-                  <h4>{prueba.nombre}</h4>
-                  <p>{prueba.detalle}</p>
-                  <small>{prueba.evidencia}</small>
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null}
 
         <MergeButton onOpen={onOpen} />
       </div>

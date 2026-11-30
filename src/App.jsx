@@ -108,7 +108,7 @@ function Library({ hash, onOpen }) {
               <div className="repo-card-body">
                 <div className="repo-card-meta"><span>{folders.find((c) => c.id === f.category)?.title}</span><span className="repo-format">{f.format}</span></div>
                 <h3><button onClick={() => preview(f)}>{f.title}</button></h3>
-                <p className="repo-card-owner">{f.owner || f.version || (f.format === 'DRAWIO' ? 'Diagrama editable' : 'Archivo original')}{f.size ? ` · ${sizeLabel(f.size)}` : ''}</p>
+                <p className="repo-card-owner">{f.owner || f.version || (f.format === 'DRAWIO' ? 'Diagrama editable' : 'Archivo original')}{f.size ? ` · ${sizeLabel(f.size)}` : ''}{f.modifiedAt ? ` · Actualizado ${new Intl.DateTimeFormat('es-VE', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(f.modifiedAt))}` : ''}</p>
                 <div className="repo-card-actions"><button onClick={() => preview(f)}>Previsualizar</button><a href={asset(f.file)} download aria-label={`Descargar ${f.title} (${f.format})`} title="Descargar original"><Icon name="download" /></a></div>
               </div>
             </li>)}

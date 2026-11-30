@@ -23,13 +23,11 @@ export const modulos = [
     docx: 'docs/pruebas/informe-pedidos.docx',
     thumb: 'img/pruebas/thumb-informe-pedidos.png',
   }),
-  m('ecommerce', 'Ecommerce', 'moises'),
   m('carrito', 'Carrito de compras', 'moises', {
     pdf: 'docs/pruebas/informe-carrito.pdf',
     docx: 'docs/pruebas/informe-carrito.docx',
     thumb: 'img/pruebas/thumb-informe-carrito.png',
   }),
-  m('dashboard', 'Dashboard', 'moises'),
   // Extra: Moisés también probó estos módulos (no estaban en las asignaciones)
   m('moneda', 'Moneda', 'moises', {
     pdf: 'docs/pruebas/informe-moneda.pdf',
@@ -46,7 +44,7 @@ export const modulos = [
     docx: 'docs/pruebas/informe-rol.docx',
     thumb: 'img/pruebas/thumb-informe-rol.png',
   }),
-  m('respaldos', 'Respaldos', 'moises'),
+  m('respaldos', 'Respaldos · Próximamente', null),
 
   // Edgmairys
   m('clientes', 'Clientes', 'edmairys', {
@@ -78,9 +76,16 @@ export const modulos = [
     docx: 'docs/pruebas/informe-producciones.docx',
     thumb: 'img/pruebas/thumb-informe-producciones.png',
   }),
-  m('tasa', 'Tasa Cambiaria', 'santiago'),
-  m('unidades', 'Unidades de Medida', 'santiago'),
-  m('usuarios', 'Usuarios', 'santiago'),
+  // Informes incorporados desde los reportes RF; Tasa cambiaria queda asignada a Elías.
+  m('tasa', 'Tasa Cambiaria', 'elias', {
+    pdf: 'docs/pruebas/informe-tasa.pdf',
+  }),
+  m('unidades', 'Unidades de Medida', 'santiago', {
+    pdf: 'docs/pruebas/informe-unidades.pdf',
+  }),
+  m('usuarios', 'Usuarios', 'santiago', {
+    pdf: 'docs/pruebas/informe-usuarios.pdf',
+  }),
   m('bitacora', 'Bitácora', 'santiago'),
 
   // Ismael
@@ -89,13 +94,13 @@ export const modulos = [
     docx: 'docs/pruebas/informe-promociones.docx',
     thumb: 'img/pruebas/thumb-informe-promociones.png',
   }),
-  m('pagos', 'Pagos', 'ismael'),
-  m('cobrar', 'Cuentas por Cobrar', 'ismael'),
-  m('pagar', 'Cuentas por Pagar', 'ismael'),
-  m('materias', 'Materias Primas', 'ismael'),
-  m('tipos-clientes', 'Tipos de Clientes', 'ismael'),
-  m('camiones', 'Camiones', 'ismael'),
-  m('notificaciones', 'Notificaciones', 'ismael'),
+  m('pagos', 'Pagos', 'ismael', { docx: 'docs/pruebas/informe-pagos.docx' }),
+  m('cobrar', 'Cuentas por Cobrar', 'ismael', { docx: 'docs/pruebas/informe-cobrar.docx' }),
+  m('pagar', 'Cuentas por Pagar', 'ismael', { docx: 'docs/pruebas/informe-pagar.docx' }),
+  m('materias', 'Materias Primas', 'ismael', { docx: 'docs/pruebas/informe-materias.docx' }),
+  m('tipos-clientes', 'Tipos de Clientes', 'ismael', { docx: 'docs/pruebas/informe-tipos-clientes.docx' }),
+  m('camiones', 'Camiones', 'ismael', { docx: 'docs/pruebas/informe-camiones.docx' }),
+  m('notificaciones', 'Notificaciones', 'ismael', { docx: 'docs/pruebas/informe-notificaciones.docx' }),
 
   // Elías
   m('entregas', 'Entregas', 'elias', {
@@ -108,14 +113,10 @@ export const modulos = [
     docx: 'docs/pruebas/informe-chatbot.docx',
     thumb: 'img/pruebas/thumb-informe-chatbot.png',
   }),
-  m('manual', 'Manual de Usuario', 'elias'),
-  m('permisos', 'Roles y Permisos', 'elias'),
+  m('permisos', 'Roles y Permisos', 'elias', {
+    docx: 'docs/pruebas/informe-permisos.docx',
+  }),
 
-  // Sin responsable confirmado
-  m('reportes_generales', 'Reportes Generales', null),
-  m('reportes_estadisticos', 'Reportes Estadísticos', null),
-  m('inteligencia', 'Inteligencia de Negocio', null),
-  m('ayuda', 'Centro de Ayuda', null),
 ];
 
 export const pruebasIsmael = [

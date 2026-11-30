@@ -5,7 +5,7 @@ import DrawioView from './DrawioView';
 import archiveContents from '../data/archiveContents.json';
 
 // Heavy previews are only mounted near the viewport and released when offscreen.
-function PdfThumbnail({ src }) {
+export function PdfThumbnail({ src }) {
   const canvas = useRef(null);
   const [error, setError] = useState(false);
   useEffect(() => {
@@ -32,7 +32,7 @@ function PdfThumbnail({ src }) {
   return error ? <span className="preview-error">Vista previa PDF</span> : <canvas ref={canvas} className="repo-pdf-thumb" />;
 }
 
-function DocxThumbnail({ src }) {
+export function DocxThumbnail({ src }) {
   const host = useRef(null);
   const wrapper = useRef(null);
   const [error, setError] = useState(false);

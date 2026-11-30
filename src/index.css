@@ -207,6 +207,9 @@ img { max-width: 100%; display: block; }
 .doc.is-pending { opacity: .55; cursor: default; }
 .doc__thumb { height: 180px; background: #0f1520; display: grid; place-items: center; overflow: hidden; }
 .doc__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.doc__thumb canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+.doc__thumb .repo-docx-thumb { width: 100%; height: 100%; overflow: hidden; }
+.doc__thumb .repo-docx-thumb > div { transform-origin: top left; }
 .doc__icon { width: 64px; height: 80px; border-radius: 8px; border: 2px dashed #3b4458; display: grid; place-items: center; color: var(--muted); font-weight: 700; }
 .doc__body { padding: 14px; display: grid; gap: 4px; justify-items: start; }
 .doc__body small { color: var(--muted); }
@@ -271,6 +274,8 @@ img { max-width: 100%; display: block; }
 .doc.is-main { border-color: rgba(200,30,30,.6); }
 .doc__pills { display: flex; gap: 6px; flex-wrap: wrap; }
 .pill--main { background: var(--red); color: #fff; }
+.pill--soon { background: linear-gradient(135deg, #a16207, #eab308); color: #241300; font-weight: 700; }
+.doc.is-future { opacity: .72; border-color: #a16207; }
 
 
 .merge { margin-top: 28px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-color: rgba(200,30,30,.5); }
