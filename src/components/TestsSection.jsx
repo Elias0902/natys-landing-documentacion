@@ -157,6 +157,18 @@ export function TestsPage({ onOpen, filtroInicial }) {
             Abre los informes disponibles o filtra por integrante.{' '}
             <b className="tcount">{listos} de {activos.length} listos</b>
           </p>
+          <div className="plan-request plan-request--header card">
+            <div>
+              <b>Plan maestro de pruebas y aceptación</b>
+              <small>Solicitud Angelismar · 30/11/2026 · visible esta semana</small>
+            </div>
+            <button className="btn" onClick={() => onOpen({
+              title: 'Plan maestro de pruebas y aceptación · Solicitud Angelismar',
+              type: 'docx',
+              file: 'docs/materiales/plan-maestro-de-pruebas.docx',
+              download: 'docs/materiales/plan-maestro-de-pruebas.docx',
+            })}>Solicitud Angelismar · 30/11/2026</button>
+          </div>
         </div>
 
         <div className="tabs">

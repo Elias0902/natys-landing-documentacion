@@ -451,11 +451,11 @@
     "group": "Planificación e informes",
     "format": "DOCX",
     "file": "docs/materiales/plan-maestro-de-pruebas.docx",
-    "size": 28860426,
-    "original": "PLAN_MAESTRO_DE_PRUEBAS_2026_FINAL.docx",
+    "size": 23019734,
+    "original": "PLAN_MAESTRO_DE_PRUEBAS_2026_COMPLETO.docx",
     "version": "",
-    "sha256": "0020574b7a8fd029044cb14b0dccba1c4881e8b76f64f128d7bed95d6faae642",
-    "modifiedAt": "2026-11-30T18:20:00-04:00"
+    "sha256": "9c3b09cb4ddfe27e124b79a806facfd9ebc760458b0e717a65cb5cf3691b4985",
+    "modifiedAt": "2026-11-30T19:00:00-04:00"
   },
   {
     "id": "material-55",

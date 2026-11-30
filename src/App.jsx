@@ -29,6 +29,16 @@ const files = [...materials, ...reports, ...evidence];
 const matches = (file, folder) => folder === 'todos' || file.category === folder || (folder === 'programacion' && Boolean(file.module));
 const normal = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const sizeLabel = (s) => s >= 1048576 ? `${(s / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(s / 1024))} KB`;
+const downloadPlanPackage = () => {
+  ['docs/materiales/plan-maestro-de-pruebas.docx', 'docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx'].forEach((file) => {
+    const a = document.createElement('a');
+    a.href = asset(file);
+    a.download = file.split('/').pop();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+};
 function Icon({ name }) {
   const paths = {
     library: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
@@ -91,7 +101,7 @@ function Library({ hash, onOpen }) {
   };
   const preview = (f) => onOpen(previewDocument(f));
   return <div className="repository" id="inicio">
-    <header className="repo-header"><button className="repo-menu-toggle" onClick={toggleSidebar} aria-expanded={sidebarOpen} aria-controls="repo-sidebar" aria-label={sidebarOpen ? 'Cerrar menú lateral' : 'Abrir menú lateral'} title={sidebarOpen ? 'Cerrar menú lateral' : 'Abrir menú lateral'}><Icon name="menu" /></button><a className="repo-brand" href="#inicio"><span className="repo-logo">N’</span><span>Natys<small>Repositorio del proyecto</small></span></a><div className="repo-team">IN3103 <span>/</span> Equipo 8</div><a className="repo-header-link" href="#/pruebas">Informes por módulo</a></header>
+    <header className="repo-header"><button className="repo-menu-toggle" onClick={toggleSidebar} aria-expanded={sidebarOpen} aria-controls="repo-sidebar" aria-label={sidebarOpen ? 'Cerrar menú lateral' : 'Abrir menú lateral'} title={sidebarOpen ? 'Cerrar menú lateral' : 'Abrir menú lateral'}><Icon name="menu" /></button><a className="repo-brand" href="#inicio"><span className="repo-logo">N’</span><span>Natys<small>Repositorio del proyecto</small></span></a><div className="repo-team">IN3103 <span>/</span> Equipo 8</div><button className="repo-header-link repo-request-link" onClick={downloadPlanPackage}>Descargar Plan Maestro y Aceptación</button><a className="repo-header-link" href="#/pruebas">Informes por módulo</a></header>
     <div className={`repo-layout ${sidebarOpen ? '' : 'is-sidebar-closed'}`}>
       {sidebarOpen && <button className="repo-sidebar-backdrop" onClick={toggleSidebar} aria-label="Cerrar menú lateral desde el fondo" tabIndex={-1} />}
       <aside id="repo-sidebar" className="repo-sidebar" hidden={!sidebarOpen} aria-label="Carpetas del repositorio"><div className="repo-sidebar-mobile-head"><b>Carpetas del proyecto</b><button onClick={toggleSidebar} aria-label="Cerrar carpetas">×</button></div><span className="repo-eyebrow">ESPACIO DE TRABAJO</span><nav>{folders.map((f) => <button key={f.id} className={folder === f.id ? 'is-selected' : ''} onClick={() => choose(f.id)} aria-current={folder === f.id ? 'page' : undefined}><Icon name={f.icon} /><span>{f.title}</span><small>{files.filter((file) => matches(file, f.id) && visible(file)).length}</small></button>)}</nav><div className="repo-sidebar-note"><Icon name="folder" /><b>Materiales del equipo</b><p>Consulta los documentos y descarga sus archivos originales.</p></div><details className="repo-archive"><summary>Archivo de la exposición</summary><p>Automatización de las Pruebas y Pipelines · 13 de noviembre de 2026</p><a href="#/exposicion">Abrir exposición anterior</a><a href="#/ismael">Material de Ismael</a><a href="#/dashboard">Dashboards y simulador</a></details></aside>
