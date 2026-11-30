@@ -30,7 +30,7 @@ const matches = (file, folder) => folder === 'todos' || file.category === folder
 const normal = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const sizeLabel = (s) => s >= 1048576 ? `${(s / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(s / 1024))} KB`;
 const downloadPlanPackage = () => {
-  ['docs/materiales/plan-maestro-de-pruebas.docx', 'docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx'].forEach((file) => {
+  ['docs/materiales/plan-maestro-de-pruebas.docx', 'docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx', 'docs/pruebas/evidencias/documento-pruebas-aceptacion-firmado.pdf'].forEach((file) => {
     const a = document.createElement('a');
     a.href = asset(file);
     a.download = file.split('/').pop();
