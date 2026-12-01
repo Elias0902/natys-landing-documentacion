@@ -36,12 +36,14 @@
     container.dataset.rendered = 'true';
     status.hidden = true;
   };
-  const zoom = (factor) => {
+  const zoom = (factor, anchor) => {
     if (!view) return;
     const width = Math.min(bounds.width * 8, Math.max(bounds.width / 30, view.width * factor));
     const ratio = width / view.width;
     const height = view.height * ratio;
-    view = { x: view.x + (view.width - width) / 2, y: view.y + (view.height - height) / 2, width, height };
+    const px = anchor ? view.x + (anchor.x / container.clientWidth) * view.width : view.x + view.width / 2;
+    const py = anchor ? view.y + (anchor.y / container.clientHeight) * view.height : view.y + view.height / 2;
+    view = { x: px - (px - view.x) * ratio, y: py - (py - view.y) * ratio, width, height };
     paint();
   };
   document.addEventListener('keydown', (event) => {
@@ -84,6 +86,13 @@
   document.getElementById('fit').addEventListener('click', fit);
   document.getElementById('in').addEventListener('click', () => zoom(1 / 1.35));
   document.getElementById('out').addEventListener('click', () => zoom(1.35));
+  container.addEventListener('wheel', (event) => {
+    if (thumbnail || !view || !event.ctrlKey) return;
+    event.preventDefault();
+    const rect = container.getBoundingClientRect();
+    const factor = Math.exp(event.deltaY * 0.0025);
+    zoom(factor, { x: event.clientX - rect.left, y: event.clientY - rect.top });
+  }, { passive: false });
   container.addEventListener('pointerdown', (event) => {
     if (thumbnail || !view || event.button !== 0) return;
     drag = { x: event.clientX, y: event.clientY, view: { ...view } };
