@@ -159,15 +159,29 @@ export function TestsPage({ onOpen, filtroInicial }) {
           </p>
           <div className="plan-request plan-request--header card">
             <div>
-              <b>Plan maestro de pruebas y aceptación</b>
-              <small>Solicitud Angelismar · 30/11/2026 · visible esta semana</small>
+              <b><span className="plan-request__old-label">ARCHIVO VIEJO</span> Plan maestro de pruebas y aceptación</b>
+              <small>Formato anterior · se conserva como referencia</small>
             </div>
-            <button className="btn" onClick={() => onOpen({
+            <div className="plan-request__actions">
+            <button className="btn btn--ghost" onClick={() => onOpen({
               title: 'Plan maestro de pruebas y aceptación · Solicitud Angelismar',
               type: 'docx',
               file: 'docs/materiales/plan-maestro-de-pruebas.docx',
               download: 'docs/materiales/plan-maestro-de-pruebas.docx',
-            })}>Solicitud Angelismar · 30/11/2026</button>
+            })}>Formato anterior</button>
+            <button className="btn" onClick={() => onOpen({
+              title: 'Plan Maestro de Pruebas · Entregable final · DOCX',
+              type: 'docx',
+              file: 'docs/materiales/PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.docx',
+              download: 'docs/materiales/PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.docx',
+            })}>Plan final · DOCX</button>
+            <button className="btn" onClick={() => onOpen({
+              title: 'Plan Maestro de Pruebas · Entregable final · PDF',
+              type: 'pdf',
+              file: 'docs/materiales/PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.pdf',
+              download: 'docs/materiales/PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.pdf',
+            })}>Plan final · PDF</button>
+            </div>
           </div>
         </div>
 
@@ -184,6 +198,24 @@ export function TestsPage({ onOpen, filtroInicial }) {
         </div>
 
         <div className="docs">
+          {[
+            { type: 'docx', file: 'PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.docx', title: 'Plan Maestro de Pruebas · Entregable final · DOCX' },
+            { type: 'pdf', file: 'PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.pdf', title: 'Plan Maestro de Pruebas · Entregable final · PDF' },
+          ].map((plan) => (
+            <button key={plan.type} className="doc card is-main" onClick={() => onOpen({
+              title: plan.title,
+              type: plan.type,
+              file: `docs/materiales/${plan.file}`,
+              download: `docs/materiales/${plan.file}`,
+            })}>
+              <div className="doc__thumb">{plan.type === 'pdf' ? <PdfThumbnail src={asset(`docs/materiales/${plan.file}`)} /> : <DocxThumbnail src={asset(`docs/materiales/${plan.file}`)} />}</div>
+              <div className="doc__body">
+                <b>{plan.title}</b>
+                <small>Documento principal para entrega</small>
+                <span className="doc__pills"><span className="pill pill--main">★ Plan final</span><span className="pill pill--ok">Entregable</span></span>
+              </div>
+            </button>
+          ))}
           <button className="doc card is-main" onClick={() => onOpen({
             title: 'Plan de pruebas de aceptación',
             type: 'docx',

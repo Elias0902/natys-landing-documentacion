@@ -1,5 +1,43 @@
 [
   {
+    "id": "plan-maestro-natys-v2-docx",
+    "title": "Plan Maestro de Pruebas · Entregable final",
+    "category": "pruebas",
+    "group": "Planificación e informes",
+    "format": "DOCX",
+    "file": "docs/materiales/PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.docx",
+    "size": 20531494,
+    "original": "PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.docx",
+    "version": "Entregable final",
+    "entrega2dic": true
+  },
+  {
+    "id": "plan-maestro-natys-v2-pdf",
+    "title": "Plan Maestro de Pruebas · Entregable final",
+    "category": "pruebas",
+    "group": "Planificación e informes",
+    "format": "PDF",
+    "file": "docs/materiales/PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.pdf",
+    "size": 16459157,
+    "original": "PRO-T3_Plan_Maestro_de_Pruebas_Natys_v2.pdf",
+    "version": "Entregable final",
+    "entrega2dic": true
+  },
+  {
+    "id": "material-54",
+    "title": "PLAN MAESTRO DE PRUEBAS · ARCHIVO VIEJO",
+    "category": "pruebas",
+    "group": "Planificación e informes",
+    "format": "DOCX",
+    "file": "docs/materiales/plan-maestro-de-pruebas.docx",
+    "size": 23019734,
+    "original": "PLAN_MAESTRO_DE_PRUEBAS_2026_COMPLETO.docx",
+    "version": "ARCHIVO VIEJO · FORMATO ANTERIOR · Actualizado 30/11/2026",
+    "sha256": "9c3b09cb4ddfe27e124b79a806facfd9ebc760458b0e717a65cb5cf3691b4985",
+    "modifiedAt": "2026-11-30T19:00:00-04:00",
+    "entrega2dic": true
+  },
+  {
     "id": "material-1",
     "title": "01-Diagrama De Clases-Natys",
     "category": "ingenieria",
@@ -10,7 +48,8 @@
     "original": "01-Diagrama_De_Clases-Natys.drawio",
     "version": "",
     "sha256": "61a284ef94363955fd1b0b15adc92c11e7a310b0f4590159c9440fa8aac98c4b",
-    "modifiedAt": "2026-11-30T17:35:00-04:00"
+    "modifiedAt": "2026-11-30T17:35:00-04:00",
+    "entrega2dic": true
   },
   {
     "id": "material-2",
@@ -22,7 +61,8 @@
     "size": 6197,
     "original": "01-Diagrama_De_Clases-Natys.rar",
     "version": "",
-    "sha256": "5d5d29e2fd4b81690432268dc35c7e27d5aa68d814a72a63d6042440c0135173"
+    "sha256": "5d5d29e2fd4b81690432268dc35c7e27d5aa68d814a72a63d6042440c0135173",
+    "entrega2dic": true
   },
   {
     "id": "material-3",
@@ -123,7 +163,8 @@
     "size": 352603,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 01-NEGOCIO / BASE DE DATOS_LARENCE.drawio",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "7ad963e2adfff40fd8f828f0d4bdea7857f8d95a2ddc283acda9bde7ae7aed40"
+    "sha256": "7ad963e2adfff40fd8f828f0d4bdea7857f8d95a2ddc283acda9bde7ae7aed40",
+    "entrega2dic": true
   },
   {
     "id": "material-11",
@@ -135,7 +176,8 @@
     "size": 280220,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 01-NEGOCIO / BASE DE DATOS_LARENCE.drawio.png",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "afd6af676c213738fdf5eca3a20716e32f845f56d3ae7c4c1c8987cdac89fcad"
+    "sha256": "afd6af676c213738fdf5eca3a20716e32f845f56d3ae7c4c1c8987cdac89fcad",
+    "entrega2dic": true
   },
   {
     "id": "material-12",
@@ -147,7 +189,8 @@
     "size": 471686,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 01-NEGOCIO / BASE DE DATOS_LARENCE.drawio.svg",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "09e3cc3d734a69eaaf87b5fefa2765f7719481bac44f6f4b2f6c276a12d77dc2"
+    "sha256": "09e3cc3d734a69eaaf87b5fefa2765f7719481bac44f6f4b2f6c276a12d77dc2",
+    "entrega2dic": true
   },
   {
     "id": "material-13",
@@ -159,7 +202,8 @@
     "size": 55853,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 01-NEGOCIO / larence.sql",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "b1294d66319d590f43062851994230f5032bc7d10d8742364b4230a95051d03f"
+    "sha256": "b1294d66319d590f43062851994230f5032bc7d10d8742364b4230a95051d03f",
+    "entrega2dic": true
   },
   {
     "id": "material-14",
@@ -171,7 +215,8 @@
     "size": 166918,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 02-SEGURIDAD / BASE DE DATOS_SEGURIDAD_LARENCE.drawio",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "c7ae88f98189247d14635dbbc73162455ff34914a3c820d08c33736288ea093f"
+    "sha256": "c7ae88f98189247d14635dbbc73162455ff34914a3c820d08c33736288ea093f",
+    "entrega2dic": true
   },
   {
     "id": "material-15",
@@ -183,7 +228,8 @@
     "size": 280220,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 02-SEGURIDAD / BASE DE DATOS_SEGURIDAD_LARENCE.drawio.png",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "afd6af676c213738fdf5eca3a20716e32f845f56d3ae7c4c1c8987cdac89fcad"
+    "sha256": "afd6af676c213738fdf5eca3a20716e32f845f56d3ae7c4c1c8987cdac89fcad",
+    "entrega2dic": true
   },
   {
     "id": "material-16",
@@ -195,7 +241,8 @@
     "size": 242542,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 02-SEGURIDAD / BASE DE DATOS_SEGURIDAD_LARENCE.drawio.svg",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "d7a08c22398e369f8de95e7412b35843c89d1013f9b812989188460c5ae7a25d"
+    "sha256": "d7a08c22398e369f8de95e7412b35843c89d1013f9b812989188460c5ae7a25d",
+    "entrega2dic": true
   },
   {
     "id": "material-17",
@@ -207,7 +254,8 @@
     "size": 372771,
     "original": "03 - Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 02-SEGURIDAD / larence_seguridad.sql",
     "version": "Carpeta 03 · versión alternativa",
-    "sha256": "fd19820b1c852bdfd8c34a41895057cc2d162d629246388d6a26e91401682787"
+    "sha256": "fd19820b1c852bdfd8c34a41895057cc2d162d629246388d6a26e91401682787",
+    "entrega2dic": true
   },
   {
     "id": "material-18",
@@ -332,7 +380,8 @@
     "original": "Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 01-NEGOCIO / BASE DE DATOS_LARENCE.drawio",
     "version": "Carpeta Bases de Datos",
     "sha256": "d9676bb46e40aa99aa573a1f59430bf741e7678cdd0a4c7798ddb39eb869f9bb",
-    "modifiedAt": "2026-11-30T16:30:00-04:00"
+    "modifiedAt": "2026-11-30T16:30:00-04:00",
+    "entrega2dic": true
   },
   {
     "id": "material-42",
@@ -345,7 +394,8 @@
     "original": "Bases de Datos / 04 - Base de Datos del Negocio & Seguridad / 02-SEGURIDAD / BASE DE DATOS_SEGURIDAD_LARENCE.drawio",
     "version": "Carpeta Bases de Datos",
     "sha256": "6b3341dd8f114f0a6761ee51079b51524adc4c321873abf7e8e32110828c0d48",
-    "modifiedAt": "2026-11-30T16:30:00-04:00"
+    "modifiedAt": "2026-11-30T16:30:00-04:00",
+    "entrega2dic": true
   },
   {
     "id": "material-46",
@@ -382,7 +432,8 @@
     "size": 386532,
     "original": "Casos-de-Usos-del sistema-JULIO-v2.drawio",
     "version": "",
-    "sha256": "4635916b0fe4deb6b478747609aa0e4660523937c956e50e8f9ddcef8c3071c7"
+    "sha256": "4635916b0fe4deb6b478747609aa0e4660523937c956e50e8f9ddcef8c3071c7",
+    "entrega2dic": true
   },
   {
     "id": "material-49",
@@ -394,7 +445,8 @@
     "size": 18825,
     "original": "Casos-de-Usos-del sistema.rar",
     "version": "",
-    "sha256": "262524e8d8c34768b3dd51f0bf6d0b8b5b3ffa6758df4be7e88f19f11fe6d87c"
+    "sha256": "262524e8d8c34768b3dd51f0bf6d0b8b5b3ffa6758df4be7e88f19f11fe6d87c",
+    "entrega2dic": true
   },
   {
     "id": "material-50",
@@ -443,19 +495,6 @@
     "original": "Informe Consolidado de Pruebas y Matriz de Trazabilidad - Natys.pdf",
     "version": "",
     "sha256": "964d8681fa709389a3ea149285c61067fac45abd3e6e67758de4bc70e18114c2"
-  },
-  {
-    "id": "material-54",
-    "title": "PLAN MAESTRO DE PRUEBAS",
-    "category": "pruebas",
-    "group": "Planificación e informes",
-    "format": "DOCX",
-    "file": "docs/materiales/plan-maestro-de-pruebas.docx",
-    "size": 23019734,
-    "original": "PLAN_MAESTRO_DE_PRUEBAS_2026_COMPLETO.docx",
-    "version": "",
-    "sha256": "9c3b09cb4ddfe27e124b79a806facfd9ebc760458b0e717a65cb5cf3691b4985",
-    "modifiedAt": "2026-11-30T19:00:00-04:00"
   },
   {
     "id": "material-55",
@@ -781,5 +820,68 @@
     "original": "secuencias / verificacion.json",
     "version": "",
     "sha256": "f4cb05735c132e6ca09e026381b0228a9b2209c151d0d77d14daeb8f0ad475b2"
+  },
+  {
+    "id": "plan-aceptacion-general",
+    "title": "Plan de pruebas de aceptación",
+    "category": "pruebas",
+    "group": "Planes de aceptación",
+    "format": "DOCX",
+    "file": "docs/pruebas/Plan_de_Pruebas_de_Aceptacion_FINAL.docx",
+    "size": 2412060,
+    "original": "Plan_de_Pruebas_de_Aceptacion_FINAL.docx",
+    "version": "Documento general · Equipo 8",
+    "sha256": "28fcbc02712277d2772784fe90b9295ea648a2e812d4bb0e3f9795927ddd00c3"
+  },
+  {
+    "id": "plan-aceptacion-firmado",
+    "title": "Plan de pruebas de aceptación · firmado y sellado",
+    "category": "pruebas",
+    "group": "Planes de aceptación",
+    "format": "PDF",
+    "file": "docs/pruebas/evidencias/documento-pruebas-aceptacion-firmado.pdf",
+    "size": 3177331,
+    "original": "documento-pruebas-aceptacion-firmado.pdf",
+    "version": "Documento general · versión firmada",
+    "sha256": "65cee2b1c4f1418e022245f80ea1dcaf376063725e36f524e721ed0628759a",
+    "entrega2dic": true
+  },
+  {
+    "id": "portafolio-2-diciembre",
+    "title": "Portafolio de evidencias · 2 de diciembre",
+    "category": "programacion",
+    "group": "Entrega solicitada · checklist",
+    "format": "TXT",
+    "file": "docs/entrega-2-diciembre/portafolio-2-diciembre.txt",
+    "size": 0,
+    "original": "Portafolio solicitado el 2 de diciembre",
+    "version": "Checklist de entrega",
+    "entrega2dic": true
+  },
+  {
+    "id": "baremos-fase-ii",
+    "title": "Baremos Proyecto · Fase II",
+    "category": "programacion",
+    "group": "Entrega solicitada · 2 de diciembre",
+    "format": "PDF",
+    "file": "docs/entrega-2-diciembre/Baremos-Proyecto-Fase-II.pdf",
+    "size": 307383,
+    "original": "Baremos Proyecto Fase II.docx.pdf",
+    "version": "Evidencia de evaluación · Fase II",
+    "entrega2dic": true,
+    "sha256": ""
+  },
+  {
+    "id": "defensa-tesis-natys",
+    "title": "Defensa de tesis · Natys",
+    "category": "ingenieria",
+    "group": "Entrega solicitada · 2 de diciembre",
+    "format": "PDF",
+    "file": "docs/entrega-2-diciembre/Defensa-tesis-Natys.pdf",
+    "size": 791711,
+    "original": "defensa tesis Natys.pdf",
+    "version": "Documento de presentación",
+    "entrega2dic": true,
+    "sha256": ""
   }
 ]

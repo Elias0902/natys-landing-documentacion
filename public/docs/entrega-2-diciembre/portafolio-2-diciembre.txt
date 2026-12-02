@@ -1,0 +1,16 @@
+Portafolio de evidencias · entrega del 2 de diciembre
+
+Incluido en la landing:
+- Plan Maestro de Pruebas · Entregable final (DOCX y PDF)
+- Plan de pruebas de aceptación (DOCX)
+- Plan de pruebas de aceptación firmado y sellado (PDF)
+- Base de datos y diagramas disponibles en la sección Base de datos
+- Caso de uso con componente inteligente disponible en Ingeniería de software
+- Formulario/evidencia de evaluación disponible en los documentos del proyecto
+
+Pendiente de incorporar:
+- Control de visitas de comunidad
+- Carta de aceptación de comunidad
+- Instrumentos
+- Baremos fase I
+- Baremos fase II
