@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="CRUD - Registrar Pedido" id="pedido-registrar">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="actor-user" value="Usuario" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="30" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="line-user" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="120" as="sourcePoint"/>
+            <mxPoint x="95" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctrl-box" value="Controlador Pedidos&#xa;(Registrar)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="230" y="40" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="line-ctrl" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="90" as="sourcePoint"/>
+            <mxPoint x="310" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act-ctrl" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="304" y="140" width="12" height="480" as="geometry"/>
+        </mxCell>
+        <mxCell id="model-box" value="Modelo Pedido&#xa;(manejarAccion / Registrar_Pedido)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="520" y="40" width="210" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="line-model" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="625" y="90" as="sourcePoint"/>
+            <mxPoint x="625" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="act-model" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="619" y="240" width="12" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="db-box" value="MariaDB&#xa;(pedidos, detalle_pedidos, cuenta_x_cobrar, productos)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="830" y="30" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="line-db" value="" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="100" as="sourcePoint"/>
+            <mxPoint x="920" y="660" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-1" value="1: POST datos pedido (cliente, productos, cantidades, total)" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="150" as="sourcePoint"/>
+            <mxPoint x="304" y="150" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-2" value="2: Sanitizar POST y validar campos requeridos" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="316" y="190" as="sourcePoint"/>
+            <mxPoint x="316" y="220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-3" value="3: manejarAccion('registrar', pedido_json)" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="316" y="250" as="sourcePoint"/>
+            <mxPoint x="619" y="250" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-4" value="4: setPedidoData() -&gt; beginTransaction()" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="631" y="290" as="sourcePoint"/>
+            <mxPoint x="920" y="290" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-5" value="5: Validar cajas (100-300), tasa_dia activa y total" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="631" y="340" as="sourcePoint"/>
+            <mxPoint x="920" y="340" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-6" value="6: INSERT INTO pedidos + detalle_pedidos + cuenta_x_cobrar + UPDATE stock" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="631" y="410" as="sourcePoint"/>
+            <mxPoint x="920" y="410" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-7" value="7: COMMIT transacción" style="endArrow=block;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="631" y="470" as="sourcePoint"/>
+            <mxPoint x="920" y="470" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-8" value="8: Retornar ['status' =&gt; true, 'msj' =&gt; ...]" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="619" y="540" as="sourcePoint"/>
+            <mxPoint x="316" y="540" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg-9" value="9: Redirigir a index.php?url=pedidos con mensaje" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304" y="600" as="sourcePoint"/>
+            <mxPoint x="95" y="600" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

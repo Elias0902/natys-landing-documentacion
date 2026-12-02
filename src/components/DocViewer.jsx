@@ -233,6 +233,8 @@ function ViewerContent({ doc, onClose, onBack, onOpen }) {
     body = <DocxView src={resolveFile(doc.file)} zoom={z} />;
   } else if (doc.type === 'text') {
     body = <TextView src={asset(doc.file)} />;
+  } else if (doc.type === 'html') {
+    body = <iframe className="pv__html" src={asset(doc.file)} title={doc.title} sandbox="" />;
   } else if (doc.type === 'drawio') {
     body = <DrawioView src={asset(doc.file)} title={doc.title} onClose={onClose} />;
   } else if (doc.type === 'archive') {

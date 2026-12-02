@@ -32,3 +32,9 @@
 @media(max-width:460px){.repo-header{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}.repo-header-link{grid-column:1/-1;text-align:center;font-size:.875rem;min-height:44px}.repo-main{padding-inline:16px}.repo-intro h1{font-size:1.85rem}.repo-breadcrumb{overflow-wrap:anywhere}.repo-files-heading{gap:10px}.repo-files h2{font-size:1.15rem}.repo-count{font-size:.8rem}.repo-versions{font-size:.8rem}.repo-folder{padding:14px;min-height:210px}.repo-folder p{font-size:.8rem}}
 .repo-request-link { border-color: rgba(239,68,68,.65); color: #fecaca; background: rgba(127,29,29,.22); cursor: pointer; white-space: nowrap; font-size: .78rem; }
 .repo-request-link:hover { background: rgba(185,28,29,.45); color: #fff; transform: translateY(-1px); }
+
+.repo-sidebar nav button.repo-subfolder{margin-left:18px;width:calc(100% - 18px);font-size:.875rem;border-left:1px solid #3b4658;border-radius:0 8px 8px 0}
+.repo-section-link{display:flex;align-items:center;gap:14px;width:100%;padding:18px;margin:0 0 18px;border:1px solid #59405a;border-radius:10px;background:#241d32;color:#efd7ff;text-align:left;font-size:1rem}
+.repo-section-link:hover{background:#30253f}.repo-section-link small{display:block;margin-top:5px;font-size:.875rem;color:#bdadc9}
+.repo-section-description{font-size:1rem;line-height:1.6;color:var(--r-muted);margin:0 0 22px;max-width:780px}
+.pv__html{width:100%;height:100%;min-height:65vh;border:0;background:#fff}

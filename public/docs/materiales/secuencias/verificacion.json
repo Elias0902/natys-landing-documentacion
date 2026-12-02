@@ -1,0 +1,74 @@
+{
+  "result": "Correspondencia estática revisada; hallazgos y límites explícitos en el informe",
+  "anchors_checked": 221,
+  "ordered_calls_checked": 41,
+  "pages": 11,
+  "xml_valid": true,
+  "source_hashes": {
+    "app/views/pedidosView.php": {
+      "sha256": "5e4391b40b4cc4beeb80a9d7d5ca9d6f5de927ea1da0f3ff0ca3b736f6cb9c86",
+      "lines": 1868
+    },
+    "app/controllers/PedidoController.php": {
+      "sha256": "81ec976cf117be1e1987d23e39a4a5e157f4b280c1fc3c89467419edb2dc6471",
+      "lines": 1510
+    },
+    "app/models/Pedido.php": {
+      "sha256": "37a38016aadc9ab727047b5f736b29d0a934345cd8fef8178d96cf1c551630cb",
+      "lines": 1493
+    },
+    "assets/js/animacionesJs/pedido.js": {
+      "sha256": "dace1224dc148d7dd554464911922a48c5910262894d78dace2a2d485264bee4",
+      "lines": 1057
+    },
+    "assets/js/validaciones/pedidos_validaciones.js": {
+      "sha256": "27845c843a707247f2e4da4fefe68920f2e5a6e2bf763f2d61945089ab007a91",
+      "lines": 811
+    },
+    "index.php": {
+      "sha256": "6315b1e10ec3fa5f8df4ac505bc4d1565d6b51ca2c35bf0c4f451398af4e4674",
+      "lines": 61
+    },
+    "app/controllers/FrontController.php": {
+      "sha256": "e83a97477f50bce6e2bf70e6dc2ff8bf72dd94692960581116c5a7b3de07dc37",
+      "lines": 74
+    },
+    "app/models/Conexion.php": {
+      "sha256": "85be386aee4c962138c09ebe676e7e21c44118ba0d49331be66d5d8609f5ee5c",
+      "lines": 68
+    },
+    "config/config.php": {
+      "sha256": "c18a6e7bb99578f0f8cf5d4c1b30043a84d6957542003af85cea0ada963bac9f",
+      "lines": 111
+    },
+    "app/models/Permiso.php": {
+      "sha256": "9e5e54858c19f0d0648d939f8a929d46b4ef8ead73d12526b21573c426c65621",
+      "lines": 1102
+    },
+    "app/helpers/ValidacionTrait.php": {
+      "sha256": "41a6a805dc4e470edbd6f570ac2b4b0d18ca1d037457b3cff784fedc177c2b37",
+      "lines": 717
+    },
+    "components/utils.php": {
+      "sha256": "ae033012e202dd4e140ce78f044851fdd49989eeeaae4eb5de04b325bbebaa95",
+      "lines": 44
+    },
+    "app/models/Bitacora.php": {
+      "sha256": "16fee69cef9cd6f6468b2473735ff75ac2a3ac15cea082b267dcb016e485bdcb",
+      "lines": 286
+    }
+  },
+  "application_database_executed": false,
+  "visual_review": "Inspeccionadas las 11 páginas renderizadas; revisados actor Usuario, HTTPS, flechas, retornos, marcos, etiquetas y legibilidad. Sin cortes observados.",
+  "export": {
+    "engine": "draw.io Desktop, exportación PDF de todas las páginas",
+    "pdf_pages": 11,
+    "pdf_sha256": "c3bbf3f9f48b8cd7f181dc146adbf8f93e6d0d92a14522be75c64d19d2771842",
+    "message_labels_in_pdf": 201,
+    "png_pages": 11,
+    "https_deployed_verified": false,
+    "application_sources_unchanged": true,
+    "original_preserved": true
+  },
+  "diagram_sha256": "1435b1bc5b7b21172ad800ae2c5d209ad32cb9497f15c3810a54d273fc00fb51"
+}

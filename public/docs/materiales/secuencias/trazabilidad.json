@@ -1,0 +1,3596 @@
+{
+  "date": "2026-12-02",
+  "timezone": "America/Caracas",
+  "branch": "codex/elias-login",
+  "commit": "273dbdbaac0d6fddeba923135e9070aee68f04b4",
+  "original_sha256": "87e85ed15c81d263286e1b52e5dd5c7791d49a42bd069a75b1b4b3815d61d2f0",
+  "sources": {
+    "app/views/pedidosView.php": {
+      "sha256": "5e4391b40b4cc4beeb80a9d7d5ca9d6f5de927ea1da0f3ff0ca3b736f6cb9c86",
+      "lines": 1868
+    },
+    "app/controllers/PedidoController.php": {
+      "sha256": "81ec976cf117be1e1987d23e39a4a5e157f4b280c1fc3c89467419edb2dc6471",
+      "lines": 1510
+    },
+    "app/models/Pedido.php": {
+      "sha256": "37a38016aadc9ab727047b5f736b29d0a934345cd8fef8178d96cf1c551630cb",
+      "lines": 1493
+    },
+    "assets/js/animacionesJs/pedido.js": {
+      "sha256": "dace1224dc148d7dd554464911922a48c5910262894d78dace2a2d485264bee4",
+      "lines": 1057
+    },
+    "assets/js/validaciones/pedidos_validaciones.js": {
+      "sha256": "27845c843a707247f2e4da4fefe68920f2e5a6e2bf763f2d61945089ab007a91",
+      "lines": 811
+    },
+    "index.php": {
+      "sha256": "6315b1e10ec3fa5f8df4ac505bc4d1565d6b51ca2c35bf0c4f451398af4e4674",
+      "lines": 61
+    },
+    "app/controllers/FrontController.php": {
+      "sha256": "e83a97477f50bce6e2bf70e6dc2ff8bf72dd94692960581116c5a7b3de07dc37",
+      "lines": 74
+    },
+    "app/models/Conexion.php": {
+      "sha256": "85be386aee4c962138c09ebe676e7e21c44118ba0d49331be66d5d8609f5ee5c",
+      "lines": 68
+    },
+    "config/config.php": {
+      "sha256": "c18a6e7bb99578f0f8cf5d4c1b30043a84d6957542003af85cea0ada963bac9f",
+      "lines": 111
+    },
+    "app/models/Permiso.php": {
+      "sha256": "9e5e54858c19f0d0648d939f8a929d46b4ef8ead73d12526b21573c426c65621",
+      "lines": 1102
+    },
+    "app/helpers/ValidacionTrait.php": {
+      "sha256": "41a6a805dc4e470edbd6f570ac2b4b0d18ca1d037457b3cff784fedc177c2b37",
+      "lines": 717
+    },
+    "components/utils.php": {
+      "sha256": "ae033012e202dd4e140ce78f044851fdd49989eeeaae4eb5de04b325bbebaa95",
+      "lines": 44
+    },
+    "app/models/Bitacora.php": {
+      "sha256": "16fee69cef9cd6f6468b2473735ff75ac2a3ac15cea082b267dcb016e485bdcb",
+      "lines": 286
+    }
+  },
+  "pages": [
+    {
+      "id": "p00",
+      "name": "00 · Secuencia principal",
+      "lanes": [
+        [
+          "u",
+          "Usuario"
+        ],
+        [
+          "n",
+          "Navegador\nformulario Pedido"
+        ],
+        [
+          "c",
+          "PedidoController.php\nfunción Registrar()"
+        ],
+        [
+          "m",
+          "modelo : Pedido"
+        ],
+        [
+          "d",
+          "PDO negocio\nMariaDB"
+        ]
+      ],
+      "intro": "Flujo WEB action=registrar. Las páginas 01–10 expanden las referencias: no son operaciones adicionales. Las flechas discontinuas son retornos; los bucles a la misma línea son llamadas internas.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "u",
+          "b": "n",
+          "text": "Completar formulario y pulsar Registrar Pedido (ref 01)",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1218,
+            "end": 1219,
+            "anchor": "Registrar Pedido"
+          },
+          "step": "p00.01"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "ref 01: preparar productos, calcular total y validar formulario",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1021,
+            "end": 1021,
+            "anchor": "validar_formulario_Pedido()"
+          },
+          "step": "p00.02"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "c",
+          "text": "HTTPS POST /index.php?url=pedidos&action=registrar; datos del formulario",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1021,
+            "end": 1021,
+            "anchor": "action=registrar"
+          },
+          "step": "p00.03"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "m",
+          "text": "ref 02: new Pedido(); parent::__construct(); conexiones compartidas",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 270,
+            "end": 274,
+            "anchor": "new Pedido()"
+          },
+          "step": "p00.04"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "ref 03: permiso Agregar; denegarAcceso() si corresponde",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 275,
+            "end": 290,
+            "anchor": "tienePermiso(\"Agregar\")"
+          },
+          "step": "p00.05"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "ref 04: sanitizar POST → $pedido_datos → $pedido_json",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 294,
+            "end": 346,
+            "anchor": "$pedido_json = json_encode($pedido_datos)"
+          },
+          "step": "p00.06"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "m",
+          "text": "manejarAccion('registrar', $pedido_json); ref 04: validar y asignar",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 349,
+            "end": 351,
+            "anchor": "manejarAccion('registrar', $pedido_json)"
+          },
+          "step": "p00.07"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Registrar_Pedido(); ref 05: transacción, cajas, tasa y total",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 121,
+            "end": 133,
+            "anchor": "'registrar'                 => $this->Registrar_Pedido()"
+          },
+          "step": "p00.08"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "INSERT pedidos; lastInsertId() → $idPedido",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 260,
+            "end": 279,
+            "anchor": "$idPedido = $conn->lastInsertId()"
+          },
+          "step": "p00.09"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "ref 07: Registrar_Detalle_Pedido($conn); por cada detalle, Modificar_Stock()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 281,
+            "end": 282,
+            "anchor": "Registrar_Detalle_Pedido($conn)"
+          },
+          "step": "p00.10"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "ref 08: Registrar_Cuenta_X_Cobrar($conn, $idPedido)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 288,
+            "end": 289,
+            "anchor": "Registrar_Cuenta_X_Cobrar($conn, $idPedido)"
+          },
+          "step": "p00.11"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "commit() de negocio; la conexión permanece compartida",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 295,
+            "end": 296,
+            "anchor": "$conn->commit()"
+          },
+          "step": "p00.12"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "c",
+          "text": "['status'=>true, 'msj'=>'Pedido guardado exitosamente.', 'notif'=>$notif]",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 298,
+            "end": 318,
+            "anchor": "'notif' => $notif"
+          },
+          "step": "p00.13"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "ref 09: mensaje, bandera del carrito, bitácora; llamada externa de notificación",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 353,
+            "end": 362,
+            "anchor": "registrarNotificacion($data_notificacion)"
+          },
+          "step": "p00.14"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "Respuesta HTTPS: Location: index.php?url=pedidos; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 378,
+            "end": 381,
+            "anchor": "header('Location: index.php?url=pedidos')"
+          },
+          "step": "p00.15"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "c",
+          "text": "HTTPS GET /index.php?url=pedidos; nueva petición (ref 09)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 378,
+            "end": 381,
+            "anchor": "header('Location: index.php?url=pedidos')"
+          },
+          "step": "p00.16"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "Respuesta HTML de pedidosView.php; mensaje guardado en sesión",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 219,
+            "end": 224,
+            "anchor": "require_once 'app/views/pedidosView.php'"
+          },
+          "step": "p00.17"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "u",
+          "text": "Mostrar al usuario el resultado del registro y la vista de Pedidos",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 353,
+            "end": 354,
+            "anchor": "setSuccess($resultado['msj'])"
+          },
+          "step": "p00.18"
+        },
+        {
+          "kind": "note",
+          "text": "ref 06 amplía Validar_Total(); ref 10 reúne errores y ciclo de vida. No se registra un pago. La cuenta por cobrar y el descuento opcional son pasos reales del registro. El módulo de notificaciones queda fuera del detalle."
+        },
+        {
+          "kind": "note",
+          "text": "HTTPS identifica el canal solicitado por el usuario. El formulario y las redirecciones usan rutas relativas; estas fuentes no prueban que el servidor tenga TLS activo. La acción del Usuario, la petición del navegador y la respuesta del servidor están separadas.",
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1021,
+            "end": 1021,
+            "anchor": "action=\"index.php?url=pedidos&action=registrar\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "p01",
+      "name": "01 · Formulario y envío",
+      "lanes": [
+        [
+          "u",
+          "Usuario"
+        ],
+        [
+          "n",
+          "Navegador / JS\npedidosView.php"
+        ],
+        [
+          "s",
+          "Servidor web\nRegistro de Pedido"
+        ]
+      ],
+      "intro": "Precondición: formulario de Pedido ya abierto con catálogos disponibles. Consultar listas y crear otros catálogos son flujos externos; no forman parte del POST de registro.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "u",
+          "b": "n",
+          "text": "Seleccionar producto y cantidad; agregarProducto()",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 315,
+            "end": 322,
+            "anchor": "function agregarProducto()"
+          },
+          "step": "p01.01"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "Validar selección, cantidad entera ≥ 1 y stock disponible",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 324,
+            "end": 362,
+            "anchor": "Number.isInteger(Number(cantidadInput.value))"
+          },
+          "step": "p01.02"
+        },
+        {
+          "kind": "start",
+          "text": "break [producto/cantidad/stock inválidos]"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "u",
+          "text": "Mostrar error; return; no agregar fila",
+          "ret": true,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 324,
+            "end": 362,
+            "anchor": "return;"
+          },
+          "step": "p01.03"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "obtenerPromocionSeleccionada(); productoPerteneceAPromocion()",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 379,
+            "end": 386,
+            "anchor": "productoPerteneceAPromocion(productoId, promoSeleccionada)"
+          },
+          "step": "p01.04"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "calcularPrecioConPromocion(cantidad, precioUnitario, promo)",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 388,
+            "end": 389,
+            "anchor": "calcularPrecioConPromocion(cantidad, precioUnitario, promo)"
+          },
+          "step": "p01.05"
+        },
+        {
+          "kind": "note",
+          "text": "Cálculo JS: subtotal = cantidad × precio; 2x1: ceil(cantidad/2) × precio; porcentaje: subtotal − subtotal×descuento/100. Si hay promoción se muestra una alerta visual local.",
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 71,
+            "end": 104,
+            "anchor": "Math.ceil(qty / 2)"
+          }
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "Crear fila: productos[]=id, cantidades[]=cantidad, precios[]=subtotal",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 401,
+            "end": 452,
+            "anchor": "name=\"precios[]\""
+          },
+          "step": "p01.06"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "Añadir fila; limpiar selección; modificarContadorProductos(); modificarSubtotal()",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 454,
+            "end": 469,
+            "anchor": "modificarContadorProductos()"
+          },
+          "step": "p01.07"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "Sumar precios[]; modificarTotalConIva(); id=total, name=totalPedido",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 275,
+            "end": 313,
+            "anchor": "modificarTotalConIva()"
+          },
+          "step": "p01.08"
+        },
+        {
+          "kind": "note",
+          "text": "Si aplicarIva está marcado, JS multiplica subtotal por 1.16. El checkbox no tiene name. El servidor no recibe una bandera de IVA ni incrementa su cálculo: ver hallazgo H02.",
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1188,
+            "end": 1202,
+            "anchor": "id=\"aplicarIva\""
+          }
+        },
+        {
+          "kind": "message",
+          "a": "u",
+          "b": "n",
+          "text": "Pulsar Registrar Pedido → evento submit",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1218,
+            "end": 1219,
+            "anchor": "type=\"submit\""
+          },
+          "step": "p01.09"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "validar_formulario_Pedido(): cliente, crédito, fecha, teléfono, dirección, observaciones, productos, subtotal, total",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/validaciones/pedidos_validaciones.js",
+            "start": 401,
+            "end": 410,
+            "anchor": "const total_valido = validar_total()"
+          },
+          "step": "p01.10"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "Validar filas y totalCajas entre 100 y 300; devolver booleano",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/validaciones/pedidos_validaciones.js",
+            "start": 419,
+            "end": 460,
+            "anchor": "if (totalCajas > 300)"
+          },
+          "step": "p01.11"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "n",
+          "text": "Listener submit: cantidades enteras y stock de filas y selección principal",
+          "ret": false,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 570,
+            "end": 608,
+            "anchor": "form.addEventListener('submit'"
+          },
+          "step": "p01.12"
+        },
+        {
+          "kind": "start",
+          "text": "break [validación falsa o hayError]"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "u",
+          "text": "return false / preventDefault(); mostrar error; no enviar POST",
+          "ret": true,
+          "evidence": {
+            "file": "assets/js/animacionesJs/pedido.js",
+            "start": 600,
+            "end": 607,
+            "anchor": "e.preventDefault()"
+          },
+          "step": "p01.13"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "s",
+          "text": "HTTPS POST normal del formulario; no es AJAX ni JSON de entrada",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1021,
+            "end": 1021,
+            "anchor": "method=\"post\""
+          },
+          "step": "p01.14"
+        },
+        {
+          "kind": "note",
+          "text": "El cuerpo contiene los names del formulario. subtotalPedido se envía pero Registrar() no lo utiliza. precios[] contiene subtotales de fila en el navegador; Validar_Total() reemplaza después el arreglo por precios base unitarios.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1063,
+            "end": 1064,
+            "anchor": "$this->precios = $preciosBase"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "02 · Sesión y conexiones",
+      "lanes": [
+        [
+          "n",
+          "Navegador"
+        ],
+        [
+          "c",
+          "index.php / FrontController\nPedidoController.php"
+        ],
+        [
+          "m",
+          "modelo : Pedido\nhereda Conexion"
+        ],
+        [
+          "d",
+          "PDO / MariaDB\nnegocio y seguridad"
+        ]
+      ],
+      "intro": "Orden real de la petición WEB. Conexion es una clase base del mismo objeto, no un servicio externo. Las conexiones PDO son estáticas y se reutilizan dentro de la petición.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "c",
+          "text": "HTTPS POST url=pedidos, action=registrar",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 1021,
+            "end": 1021,
+            "anchor": "action=registrar"
+          },
+          "step": "p02.01"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "Headers; session_start() si hace falta; autoload; utils; new FrontController()",
+          "ret": false,
+          "evidence": {
+            "file": "index.php",
+            "start": 14,
+            "end": 55,
+            "anchor": "$frontController = new FrontController()"
+          },
+          "step": "p02.02"
+        },
+        {
+          "kind": "start",
+          "text": "break [no existe $_SESSION[s_usuario]]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "Location: index.php?url=autenticator; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/FrontController.php",
+            "start": 23,
+            "end": 27,
+            "anchor": "header('Location: index.php?url=autenticator')"
+          },
+          "step": "p02.03"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "Resolver ruta pedidos; cargar PedidoController.php",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/FrontController.php",
+            "start": 30,
+            "end": 68,
+            "anchor": "str_replace('App\\\\Natys\\\\Controllers\\\\'"
+          },
+          "step": "p02.04"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "switch action='registrar'; si método POST → Registrar()",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 20,
+            "end": 27,
+            "anchor": "Registrar()"
+          },
+          "step": "p02.05"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "m",
+          "text": "new Pedido() → Pedido::__construct()",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 270,
+            "end": 273,
+            "anchor": "$modelo = new Pedido()"
+          },
+          "step": "p02.06"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "parent::__construct() → Conexion::__construct()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 43,
+            "end": 45,
+            "anchor": "parent::__construct()"
+          },
+          "step": "p02.07"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "getConnectionNegocio()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 16,
+            "end": 19,
+            "anchor": "$this->getConnectionNegocio()"
+          },
+          "step": "p02.08"
+        },
+        {
+          "kind": "start",
+          "text": "alt [self::$connNegocio es null]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "crearConexion(DB_HOST_NEGOCIO, DB_PORT_NEGOCIO, DB_NAME_NEGOCIO, DB_USER_NEGOCIO, DB_PASS_NEGOCIO)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 32,
+            "end": 35,
+            "anchor": "DB_NAME_NEGOCIO"
+          },
+          "step": "p02.09"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "new PDO(natysMariaDbDsn(...), usuario, clave, ERRMODE_EXCEPTION)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 46,
+            "end": 53,
+            "anchor": "PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION"
+          },
+          "step": "p02.10"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "PDO negocio; guardar en self::$connNegocio",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 32,
+            "end": 35,
+            "anchor": "self::$connNegocio ??="
+          },
+          "step": "p02.11"
+        },
+        {
+          "kind": "else",
+          "text": "else [conexión existente]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Reutilizar self::$connNegocio; no abrir otra conexión",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 32,
+            "end": 35,
+            "anchor": "return self::$connNegocio ??="
+          },
+          "step": "p02.12"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "getConnectionSeguridad()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 16,
+            "end": 20,
+            "anchor": "$this->getConnectionSeguridad()"
+          },
+          "step": "p02.13"
+        },
+        {
+          "kind": "start",
+          "text": "alt [self::$connSeguridad es null]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "crearConexion(DB_HOST_SECURITY, DB_PORT_SECURITY, DB_NAME_SECURITY, DB_USER_SECURITY, DB_PASS_SECURITY)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 39,
+            "end": 42,
+            "anchor": "DB_NAME_SECURITY"
+          },
+          "step": "p02.14"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "new PDO(...); apertura de seguridad con ERRMODE_EXCEPTION",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 46,
+            "end": 53,
+            "anchor": "return new PDO("
+          },
+          "step": "p02.15"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "PDO seguridad; guardar en self::$connSeguridad",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 39,
+            "end": 42,
+            "anchor": "self::$connSeguridad ??="
+          },
+          "step": "p02.16"
+        },
+        {
+          "kind": "else",
+          "text": "else [conexión existente]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Reutilizar self::$connSeguridad",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 39,
+            "end": 42,
+            "anchor": "return self::$connSeguridad ??="
+          },
+          "step": "p02.17"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Inicializar productos=[], cantidades=[], precios=[], alertasStockBajo=[]",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 47,
+            "end": 51,
+            "anchor": "$this->alertasStockBajo = []"
+          },
+          "step": "p02.18"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "c",
+          "text": "Instancia $modelo lista; continuar con permiso (03)",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 273,
+            "end": 281,
+            "anchor": "$modelo = new Pedido()"
+          },
+          "step": "p02.19"
+        },
+        {
+          "kind": "note",
+          "text": "No se leen ni publican credenciales en esta entrega. DSN mysql:host=…;port=…;dbname=…;charset=utf8mb4. No hay Firebase, cifrado de campos ni cierre explícito en este recorrido. Fallos de apertura: página 10.",
+          "evidence": {
+            "file": "config/config.php",
+            "start": 79,
+            "end": 82,
+            "anchor": "charset=utf8mb4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "03 · Permiso de registro",
+      "lanes": [
+        [
+          "c",
+          "PedidoController.php\nfunciones del mismo archivo"
+        ],
+        [
+          "p",
+          "permiso : Permiso"
+        ],
+        [
+          "d",
+          "PDO seguridad\nPDOStatement"
+        ]
+      ],
+      "intro": "Se ejecuta después de construir Pedido. La base de seguridad contiene accesos, modulos y permisos. Las llamadas a funciones del controlador vuelven a su propia línea.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$id_rol_agregar = (int)$_SESSION['s_usuario']['id_rol_usuario']",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 275,
+            "end": 276,
+            "anchor": "$id_rol_agregar = (int)"
+          },
+          "step": "p03.01"
+        },
+        {
+          "kind": "start",
+          "text": "alt [id_rol_agregar pertenece a [3,4]]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$status = ['status'=>true]; acceso directo según código",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 277,
+            "end": 278,
+            "anchor": "in_array($id_rol_agregar, [3, 4])"
+          },
+          "step": "p03.02"
+        },
+        {
+          "kind": "else",
+          "text": "else [cualquier otro rol]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "tienePermiso('Agregar')",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 279,
+            "end": 281,
+            "anchor": "tienePermiso(\"Agregar\")"
+          },
+          "step": "p03.03"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "p",
+          "text": "new Permiso(); parent::__construct() reutiliza ambas conexiones",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 21,
+            "end": 23,
+            "anchor": "parent::__construct()"
+          },
+          "step": "p03.04"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$permiso_json = json_encode({modulo:'Pedidos', permiso:$accion, rol:sesión})",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1372,
+            "end": 1379,
+            "anchor": "'modulo' => 'Pedidos'"
+          },
+          "step": "p03.05"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "p",
+          "text": "manejarAccion('verificar', $permiso_json)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1380,
+            "end": 1381,
+            "anchor": "manejarAccion('verificar', $permiso_json)"
+          },
+          "step": "p03.06"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "p",
+          "text": "setPermisoData($permiso_json): json_decode, campos no vacíos, asignar",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 27,
+            "end": 58,
+            "anchor": "$permiso = json_decode($permiso_json, true)"
+          },
+          "step": "p03.07"
+        },
+        {
+          "kind": "start",
+          "text": "alt [asignación inválida]"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "c",
+          "text": "return $validacion con status=false",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 239,
+            "end": 245,
+            "anchor": "return $validacion"
+          },
+          "step": "p03.08"
+        },
+        {
+          "kind": "note",
+          "text": "Este retorno cierra la llamada a manejarAccion; tienePermiso lo convierte en false. No se ejecuta Verificar_Permiso ni su SELECT."
+        },
+        {
+          "kind": "else",
+          "text": "else [asignación válida]"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "p",
+          "text": "Verificar_Permiso() → $conn = self::$connSeguridad",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 248,
+            "end": 249,
+            "anchor": "$this->Verificar_Permiso()"
+          },
+          "step": "p03.09"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "d",
+          "text": "prepare(SELECT accesos JOIN modulos JOIN permisos WHERE rol, módulo, permiso, status=1)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 407,
+            "end": 417,
+            "anchor": "$conn->prepare($query)"
+          },
+          "step": "p03.10"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "p",
+          "text": "$stmt : PDOStatement",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 416,
+            "end": 417,
+            "anchor": "$stmt = $conn->prepare($query)"
+          },
+          "step": "p03.11"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "d",
+          "text": "bindValue(:rol, getRol()); :modulo=getModulo(); :permiso=getPermiso()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 419,
+            "end": 422,
+            "anchor": "$this->getPermiso()"
+          },
+          "step": "p03.12"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "d",
+          "text": "execute(); fetch(PDO::FETCH_ASSOC)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 424,
+            "end": 428,
+            "anchor": "$stmt->fetch(PDO::FETCH_ASSOC)"
+          },
+          "step": "p03.13"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "p",
+          "text": "$resultado = fila o false",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 427,
+            "end": 428,
+            "anchor": "$resultado = $stmt->fetch"
+          },
+          "step": "p03.14"
+        },
+        {
+          "kind": "message",
+          "a": "p",
+          "b": "c",
+          "text": "return ['status'=>true/false, 'msj'=>...]; error PDO → false",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Permiso.php",
+            "start": 430,
+            "end": 452,
+            "anchor": "'msj' => 'Permiso concedido.'"
+          },
+          "step": "p03.15"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "tienePermiso retorna bool; $status = ['status'=>bool]",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1380,
+            "end": 1383,
+            "anchor": "$resultado['status'] === true"
+          },
+          "step": "p03.16"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "start",
+          "text": "break [status ausente o distinto de true]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "denegarAcceso(); setError(\"Error accion no permitida\")",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1501,
+            "end": 1503,
+            "anchor": "setError(\"Error accion no permitida\")"
+          },
+          "step": "p03.17"
+        },
+        {
+          "kind": "note",
+          "text": "Location: index.php?url=403; exit(); no se valida ni registra el pedido.",
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1504,
+            "end": 1507,
+            "anchor": "url=403"
+          }
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "note",
+          "text": "Permiso permitido → continuar en 04. El código admite directamente tanto el rol 3 como el 4; no se sustituye esa condición por el comentario que solo menciona cliente.",
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 275,
+            "end": 278,
+            "anchor": "[3, 4]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "04 · POST, JSON y datos del modelo",
+      "lanes": [
+        [
+          "c",
+          "PedidoController.php\nRegistrar()"
+        ],
+        [
+          "m",
+          "modelo : Pedido\nValidacionTrait en el mismo objeto"
+        ],
+        [
+          "s",
+          "Sesión / respuesta web"
+        ]
+      ],
+      "intro": "El JSON es una variable interna PHP creada por el controlador. El navegador envía el formulario POST. El diccionario completo POST → propiedad → SQL está en el informe.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$cliente_id=filter_var($_POST['clienteId'] ?? '', FILTER_SANITIZE_NUMBER_INT)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 294,
+            "end": 294,
+            "anchor": "$_POST['clienteId']"
+          },
+          "step": "p04.01"
+        },
+        {
+          "kind": "start",
+          "text": "opt [rol_usuario === 'Usuario']"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$cliente_id = (int)($_SESSION['s_usuario']['id_cliente'] ?? 0)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 295,
+            "end": 299,
+            "anchor": "$cliente_id = (int)"
+          },
+          "step": "p04.02"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "filter_var: diasCredito, fechaPedido, estadoPedido, promocionId, teléfono, dirección, observaciones y total",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 301,
+            "end": 308,
+            "anchor": "$_POST['diasCredito']"
+          },
+          "step": "p04.03"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "Leer productos[], cantidades[], precios[]; por defecto []",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 310,
+            "end": 313,
+            "anchor": "$precios = $_POST['precios'] ?? []"
+          },
+          "step": "p04.04"
+        },
+        {
+          "kind": "start",
+          "text": "break [empty cliente, fecha, estado, teléfono, total o alguno de los 3 arreglos]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "s",
+          "text": "setError(mensaje campos obligatorios); Location pedidos; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 315,
+            "end": 323,
+            "anchor": "setError('Faltan campos obligatorios"
+          },
+          "step": "p04.05"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "Construir $pedido_datos: cliente_id, dias_credito, fecha, estado, telefono, direccion_entrega, observaciones, total, productos, cantidades, precios",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 326,
+            "end": 339,
+            "anchor": "$pedido_datos = ["
+          },
+          "step": "p04.06"
+        },
+        {
+          "kind": "start",
+          "text": "opt [$promocion_id != '']"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$pedido_datos['promocion_id'] = $promocion_id",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 341,
+            "end": 344,
+            "anchor": "$pedido_datos['promocion_id']"
+          },
+          "step": "p04.07"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$pedido_json = json_encode($pedido_datos)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 345,
+            "end": 346,
+            "anchor": "json_encode($pedido_datos)"
+          },
+          "step": "p04.08"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "m",
+          "text": "$resultado = manejarAccion('registrar', $pedido_json)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 349,
+            "end": 351,
+            "anchor": "manejarAccion('registrar', $pedido_json)"
+          },
+          "step": "p04.09"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "setPedidoData($pedido_json)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 123,
+            "end": 126,
+            "anchor": "$this->setPedidoData($pedido_json)"
+          },
+          "step": "p04.10"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$res = validarJsonDinamico($pedido_json, 'pedido')",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 61,
+            "end": 62,
+            "anchor": "validarJsonDinamico($pedido_json, 'pedido')"
+          },
+          "step": "p04.11"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$datosValidados=[]; json_decode(..., true); rechazar formato inválido",
+          "ret": false,
+          "evidence": {
+            "file": "app/helpers/ValidacionTrait.php",
+            "start": 12,
+            "end": 26,
+            "anchor": "$this->datosValidados = []"
+          },
+          "step": "p04.12"
+        },
+        {
+          "kind": "start",
+          "text": "break [JSON o formato de entrada inválido]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "c",
+          "text": "Propagar el array de error: trait → setPedidoData → manejarAccion; no hay transacción",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 62,
+            "end": 67,
+            "anchor": "return $res"
+          },
+          "step": "p04.13"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "start",
+          "text": "loop [cada campo presente en $data y reconocido por el mapa]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$this->$metodoValidacion($valor, $campo, $entidad)",
+          "ret": false,
+          "evidence": {
+            "file": "app/helpers/ValidacionTrait.php",
+            "start": 106,
+            "end": 118,
+            "anchor": "$this->$metodoValidacion($valor, $campo, $entidad)"
+          },
+          "step": "p04.14"
+        },
+        {
+          "kind": "note",
+          "text": "IDs: numéricos positivos convertidos a int; fecha: normalizar y checkdate; teléfono: 11 dígitos/prefijo; dirección: 5–200 bytes strlen; observaciones: trim; total ≥0; crédito numérico y (int)≥0; cantidades: enteros ≥1; precios: números finitos ≥0. Productos: limpiar lista no vacía, sin validar individualmente cada ID.",
+          "evidence": {
+            "file": "app/helpers/ValidacionTrait.php",
+            "start": 529,
+            "end": 566,
+            "anchor": "$listaClean = array_filter"
+          }
+        },
+        {
+          "kind": "start",
+          "text": "break [resultado.status=false en cualquier iteración]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Trait retorna $resultado al primer campo inválido; no acumula errores",
+          "ret": true,
+          "evidence": {
+            "file": "app/helpers/ValidacionTrait.php",
+            "start": 111,
+            "end": 115,
+            "anchor": "return $resultado"
+          },
+          "step": "p04.15"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "c",
+          "text": "setPedidoData retorna $res; manejarAccion propaga $validacion; no hay transacción",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 62,
+            "end": 67,
+            "anchor": "return $res"
+          },
+          "step": "p04.16"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Si status=true: datosValidados[$campo] = resultado['valorClean']",
+          "ret": false,
+          "evidence": {
+            "file": "app/helpers/ValidacionTrait.php",
+            "start": 111,
+            "end": 118,
+            "anchor": "$resultado['valorClean']"
+          },
+          "step": "p04.17"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "validarJsonDinamico retorna true a setPedidoData()",
+          "ret": true,
+          "evidence": {
+            "file": "app/helpers/ValidacionTrait.php",
+            "start": 122,
+            "end": 122,
+            "anchor": "return true"
+          },
+          "step": "p04.18"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Trait retorna true; $datos=$this->datosValidados; asignar propiedades",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 69,
+            "end": 87,
+            "anchor": "$datos = $this->datosValidados"
+          },
+          "step": "p04.19"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "setPedidoData retorna ['status'=>true,'msj'=>'Datos validados y asignados correctamente.'] a manejarAccion",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 89,
+            "end": 89,
+            "anchor": "Datos validados y asignados correctamente."
+          },
+          "step": "p04.20"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "manejarAccion comprueba validacion.status; match registrar → Registrar_Pedido()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 126,
+            "end": 133,
+            "anchor": "$this->Registrar_Pedido()"
+          },
+          "step": "p04.21"
+        },
+        {
+          "kind": "note",
+          "text": "La asignación conserva los nombres reales: pedido_cliente_id, pedido_dias_credito, pedido_fecha, pedido_estado, pedido_promocion_id, pedido_telefono, pedido_direccion_entrega, pedido_observaciones, pedido_total, productos, cantidades, precios. Getters y valores por defecto: informe.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 73,
+            "end": 87,
+            "anchor": "$this->pedido_promocion_id"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "05 · Transacción y cabecera",
+      "lanes": [
+        [
+          "a",
+          "PedidoController.php"
+        ],
+        [
+          "m",
+          "modelo : Pedido\nRegistrar_Pedido()"
+        ],
+        [
+          "d",
+          "PDO negocio\nPDOStatement"
+        ]
+      ],
+      "intro": "Continuación tras validar y asignar los datos (04). Validaciones PHP y llamadas a helpers vuelven a la misma línea de Pedido; las operaciones PDO van a PDO negocio.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "a",
+          "b": "m",
+          "text": "Continuación de manejarAccion('registrar', $pedido_json), con datos válidos",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 349,
+            "end": 351,
+            "anchor": "manejarAccion('registrar', $pedido_json)"
+          },
+          "step": "p05.01"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Registrar_Pedido()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 132,
+            "end": 133,
+            "anchor": "$this->Registrar_Pedido()"
+          },
+          "step": "p05.02"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$alertasStockBajo=[]; $conn=self::$connNegocio",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 223,
+            "end": 227,
+            "anchor": "$conn = self::$connNegocio"
+          },
+          "step": "p05.03"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "beginTransaction()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 228,
+            "end": 229,
+            "anchor": "$conn->beginTransaction()"
+          },
+          "step": "p05.04"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "Transacción iniciada (retorno PDO no se comprueba)",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 229,
+            "end": 229,
+            "anchor": "$conn->beginTransaction()"
+          },
+          "step": "p05.05"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "getPedidoData('cantidad') → $total_cajas=array_sum(array_map('intval',...))",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 231,
+            "end": 232,
+            "anchor": "array_sum(array_map('intval'"
+          },
+          "step": "p05.06"
+        },
+        {
+          "kind": "start",
+          "text": "break [total_cajas <100 o >300]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "rollBack()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 233,
+            "end": 235,
+            "anchor": "$conn->rollBack()"
+          },
+          "step": "p05.07"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "a",
+          "text": "return ['status'=>false,'msj'=>'El total de cajas ... entre 100 y 300.']",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 237,
+            "end": 237,
+            "anchor": "entre 100 y 300"
+          },
+          "step": "p05.08"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$promo=getPedidoData('promocion'); Obtener_Tasa_del_Dia($conn)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 240,
+            "end": 244,
+            "anchor": "$this->Obtener_Tasa_del_Dia($conn)"
+          },
+          "step": "p05.09"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(SELECT * FROM tasa_dia WHERE status=1 ORDER BY id_tasa DESC, fecha_tasa DESC LIMIT 1)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 593,
+            "end": 598,
+            "anchor": "$conn->prepare($queryTasa)"
+          },
+          "step": "p05.10"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtTasa",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 598,
+            "end": 598,
+            "anchor": "$stmtTasa ="
+          },
+          "step": "p05.11"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "execute(); fetch(PDO::FETCH_ASSOC)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 599,
+            "end": 601,
+            "anchor": "$stmtTasa->fetch(PDO::FETCH_ASSOC)"
+          },
+          "step": "p05.12"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$tasaData = fila o false",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 601,
+            "end": 601,
+            "anchor": "$tasaData ="
+          },
+          "step": "p05.13"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Obtener_Tasa_del_Dia retorna {status:true,msj:'Exito!',data:$tasaData}; PDOException → errorConsulta",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 603,
+            "end": 607,
+            "anchor": "'data' => $tasaData"
+          },
+          "step": "p05.14"
+        },
+        {
+          "kind": "start",
+          "text": "break [status=false o data.id_tasa vacío]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "rollBack()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 245,
+            "end": 246,
+            "anchor": "$conn->rollBack()"
+          },
+          "step": "p05.15"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "a",
+          "text": "return status=false; mensaje sin tasa activa",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 247,
+            "end": 247,
+            "anchor": "No se encontró una tasa del día activa"
+          },
+          "step": "p05.16"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$idTasa=$tasaData['data']['id_tasa']; $resTotal=Validar_Total($conn) → ref 06",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 250,
+            "end": 254,
+            "anchor": "$this->Validar_Total($conn)"
+          },
+          "step": "p05.17"
+        },
+        {
+          "kind": "start",
+          "text": "break [resTotal.status=false]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "rollBack()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 255,
+            "end": 256,
+            "anchor": "$conn->rollBack()"
+          },
+          "step": "p05.18"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "a",
+          "text": "return $resTotal",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 257,
+            "end": 257,
+            "anchor": "return $resTotal"
+          },
+          "step": "p05.19"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(INSERT pedidos: cliente, fecha, estado, total, dirección, teléfono, observaciones, promoción, tasa, id_estado_pago=1)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 260,
+            "end": 264,
+            "anchor": "$conn->prepare($queryInsert)"
+          },
+          "step": "p05.20"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtInsert",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 264,
+            "end": 264,
+            "anchor": "$stmtInsert ="
+          },
+          "step": "p05.21"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue ×9: valores de getPedidoData(), $promo y $idTasa; ver diccionario",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 266,
+            "end": 274,
+            "anchor": "bindValue(':tasa', $idTasa)"
+          },
+          "step": "p05.22"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "execute(); lastInsertId()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 276,
+            "end": 279,
+            "anchor": "$conn->lastInsertId()"
+          },
+          "step": "p05.23"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$idPedido; continuar con detalle/stock (07) y cuenta (08)",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 279,
+            "end": 279,
+            "anchor": "$idPedido ="
+          },
+          "step": "p05.24"
+        },
+        {
+          "kind": "note",
+          "text": "Obtener_Tasa_del_Dia NO exige fecha_tasa=hoy. Selecciona una fila activa por id_tasa descendente y luego fecha_tasa descendente. id_estado_pago=1 es un dato de la cabecera; aquí no se registra un pago.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 593,
+            "end": 596,
+            "anchor": "ORDER BY id_tasa DESC, fecha_tasa DESC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "06 · Validar total y descuento",
+      "lanes": [
+        [
+          "m",
+          "modelo : Pedido\nRegistrar_Pedido / Validar_Total"
+        ],
+        [
+          "d",
+          "PDO negocio\nPDOStatement"
+        ]
+      ],
+      "intro": "Firma exacta: Validar_Total($conn, array $unitarios = [], bool $exigirPromocion = true). En registrar se llama solo con $conn, por lo que no se utiliza el camino de precios históricos de modificación.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Validar_Total($conn)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 253,
+            "end": 254,
+            "anchor": "$this->Validar_Total($conn)"
+          },
+          "step": "p06.01"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "getPedidoData('producto') → $productos; getPedidoData('cantidad') → $cantidades",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 997,
+            "end": 998,
+            "anchor": "getPedidoData('producto')"
+          },
+          "step": "p06.02"
+        },
+        {
+          "kind": "start",
+          "text": "break [productos vacíos o tamaños diferentes]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "return a Registrar_Pedido: {status:false,msj:'Productos y cantidades no coinciden.'}",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1000,
+            "end": 1001,
+            "anchor": "Productos y cantidades no coinciden."
+          },
+          "step": "p06.03"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$promocion=null; $idPromocion=(int)getPedidoData('promocion')",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1004,
+            "end": 1005,
+            "anchor": "$promocion = null"
+          },
+          "step": "p06.04"
+        },
+        {
+          "kind": "start",
+          "text": "opt [idPromocion >0]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(SELECT tipo_descuento, valor_descuento, GROUP_CONCAT productos FROM promociones JOIN detalle_promocion WHERE id=:id AND status=1 GROUP BY id)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1008,
+            "end": 1013,
+            "anchor": "$conn->prepare(\"SELECT p.tipo_descuento"
+          },
+          "step": "p06.05"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtPromo",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1008,
+            "end": 1008,
+            "anchor": "$stmtPromo ="
+          },
+          "step": "p06.06"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue(:id,$idPromocion); execute(); fetch(PDO::FETCH_ASSOC)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1014,
+            "end": 1016,
+            "anchor": "$stmtPromo->fetch(PDO::FETCH_ASSOC)"
+          },
+          "step": "p06.07"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$promocion = fila o false",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1016,
+            "end": 1016,
+            "anchor": "$promocion ="
+          },
+          "step": "p06.08"
+        },
+        {
+          "kind": "start",
+          "text": "break [no existe promoción y exigirPromocion=true]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "return a Registrar_Pedido: status=false; 'La promoción no existe o no está activa.'",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1018,
+            "end": 1019,
+            "anchor": "La promoción no existe o no está activa."
+          },
+          "step": "p06.09"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$productosPromo = array_map('trim', explode(',', $promocion['productos']))",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1021,
+            "end": 1021,
+            "anchor": "$productosPromo ="
+          },
+          "step": "p06.10"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(SELECT precio_venta FROM productos WHERE id_producto=:id AND status=1)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1024,
+            "end": 1024,
+            "anchor": "SELECT precio_venta FROM productos"
+          },
+          "step": "p06.11"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtPrecio; inicializar $totalCalculado=0; $preciosBase=[]",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1024,
+            "end": 1026,
+            "anchor": "$preciosBase = []"
+          },
+          "step": "p06.12"
+        },
+        {
+          "kind": "start",
+          "text": "loop [foreach productos as index => idProducto]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue(:id,$idProducto); execute(); fetchColumn()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1033,
+            "end": 1035,
+            "anchor": "$stmtPrecio->fetchColumn()"
+          },
+          "step": "p06.13"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$precio = precio vigente o false",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1035,
+            "end": 1035,
+            "anchor": "$precio ="
+          },
+          "step": "p06.14"
+        },
+        {
+          "kind": "start",
+          "text": "break [precio === false]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "return a Registrar_Pedido: status=false; 'Uno de los productos ya no está disponible.'",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1038,
+            "end": 1039,
+            "anchor": "Uno de los productos ya no está disponible."
+          },
+          "step": "p06.15"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$preciosBase[index]=round((float)precio,2); cantidad=(float)cantidades[index]; subtotal=cantidad×precio",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1042,
+            "end": 1044,
+            "anchor": "$subtotal = $cantidad * (float)$precio"
+          },
+          "step": "p06.16"
+        },
+        {
+          "kind": "start",
+          "text": "opt [promoción y producto pertenece a productosPromo]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "tipo=strtolower(trim(...)); 2x1 → ceil(cantidad/2)×precio; porcentaje → restar descuento; otro tipo conserva subtotal",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1046,
+            "end": 1054,
+            "anchor": "$tipo === '2x1'"
+          },
+          "step": "p06.17"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$totalCalculado += round($subtotal,2)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1056,
+            "end": 1056,
+            "anchor": "$totalCalculado += round($subtotal, 2)"
+          },
+          "step": "p06.18"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "start",
+          "text": "break [abs(totalCalculado − round(total recibido,2)) >0.01]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "return a Registrar_Pedido: status=false; 'El total no coincide con los precios vigentes...'",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1059,
+            "end": 1060,
+            "anchor": "El total no coincide con los precios vigentes."
+          },
+          "step": "p06.19"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$this->precios = $preciosBase; sustituir subtotales enviados por precios base",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1063,
+            "end": 1064,
+            "anchor": "$this->precios = $preciosBase"
+          },
+          "step": "p06.20"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "return a Registrar_Pedido: ['status'=>true,'msj'=>'Total validado.']",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1066,
+            "end": 1066,
+            "anchor": "Total validado."
+          },
+          "step": "p06.21"
+        },
+        {
+          "kind": "note",
+          "text": "PDOException en cualquier consulta → errorConsulta($e) → status=false. El llamador hace rollBack. No se valida aquí una ventana de fechas de promoción ni se añade IVA.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 1067,
+            "end": 1068,
+            "anchor": "$this->errorConsulta($e)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "07 · Detalles y stock",
+      "lanes": [
+        [
+          "m",
+          "modelo : Pedido\nRegistro / detalle / stock"
+        ],
+        [
+          "d",
+          "PDO negocio\nPDOStatement"
+        ]
+      ],
+      "intro": "Por cada producto: INSERT detalle → SELECT stock FOR UPDATE → validar → UPDATE stock. La cuenta por cobrar todavía no se ha creado. Todas estas operaciones usan $conn de la transacción de negocio.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$resDetalle=Registrar_Detalle_Pedido($conn)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 281,
+            "end": 282,
+            "anchor": "$this->Registrar_Detalle_Pedido($conn)"
+          },
+          "step": "p07.01"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "lastInsertId() antes del bucle",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 613,
+            "end": 614,
+            "anchor": "$ultimo_id = $conn->lastInsertId()"
+          },
+          "step": "p07.02"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$ultimo_id = id del pedido; se conserva para todas las filas",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 614,
+            "end": 614,
+            "anchor": "$ultimo_id"
+          },
+          "step": "p07.03"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "getPedidoData('producto'), ('cantidad'), ('precio') → arreglos",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 616,
+            "end": 619,
+            "anchor": "$precios = $this->getPedidoData('precio')"
+          },
+          "step": "p07.04"
+        },
+        {
+          "kind": "start",
+          "text": "break [sin productos o tamaños de arreglos distintos]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "return a Registrar_Pedido: status=false; 'Productos, cantidades y precios no coinciden'",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 621,
+            "end": 628,
+            "anchor": "Productos, cantidades y precios no coinciden"
+          },
+          "step": "p07.05"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "start",
+          "text": "loop [foreach productos as index => idProducto]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$cantidadProducto=cantidades[index]; $precioProducto=precios[index]",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 632,
+            "end": 634,
+            "anchor": "$precioProducto = $precios[$index]"
+          },
+          "step": "p07.06"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(INSERT detalle_pedidos id_pedido,id_producto,cantidad,precio_unitario)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 637,
+            "end": 641,
+            "anchor": "$conn->prepare($queryInsertDetallePedido)"
+          },
+          "step": "p07.07"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtInsertDetallePedido",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 641,
+            "end": 641,
+            "anchor": "$stmtInsertDetallePedido ="
+          },
+          "step": "p07.08"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue(:id_pedido,$ultimo_id); :id_producto=$idProducto; :cantidad=$cantidadProducto; :precio=$precioProducto",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 644,
+            "end": 647,
+            "anchor": "bindValue(':precio', $precioProducto)"
+          },
+          "step": "p07.09"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "execute() del detalle",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 649,
+            "end": 650,
+            "anchor": "$stmtInsertDetallePedido->execute()"
+          },
+          "step": "p07.10"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$resStock=Modificar_Stock($conn,$idProducto,$cantidadProducto)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 652,
+            "end": 653,
+            "anchor": "$this->Modificar_Stock($conn, $idProducto, $cantidadProducto)"
+          },
+          "step": "p07.11"
+        },
+        {
+          "kind": "start",
+          "text": "break [cantidad no es entero ≥1]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Modificar_Stock retorna status=false; detalle propaga $resStock a Registrar_Pedido",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 847,
+            "end": 850,
+            "anchor": "La cantidad debe ser un entero mayor a 0."
+          },
+          "step": "p07.12"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(SELECT stock,nombre_producto FROM productos WHERE id_producto=:id_producto FOR UPDATE)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 855,
+            "end": 859,
+            "anchor": "FOR UPDATE"
+          },
+          "step": "p07.13"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtStockProducto",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 859,
+            "end": 859,
+            "anchor": "$stmtStockProducto"
+          },
+          "step": "p07.14"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue(:id_producto,$idProducto); execute(); fetch(PDO::FETCH_ASSOC)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 861,
+            "end": 866,
+            "anchor": "$stmtStockProducto->fetch(PDO::FETCH_ASSOC)"
+          },
+          "step": "p07.15"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$dataProducto → $stockActual=(float)stock y $nombreProducto",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 866,
+            "end": 868,
+            "anchor": "$dataProducto['stock']"
+          },
+          "step": "p07.16"
+        },
+        {
+          "kind": "start",
+          "text": "break [stockActual < cantidadProducto]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Modificar_Stock retorna error de stock; detalle propaga el mismo array a Registrar_Pedido",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 870,
+            "end": 873,
+            "anchor": "Stock insuficiente para el producto:"
+          },
+          "step": "p07.17"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$nuevoStock=$stockActual−$cantidadProducto; si <20 acumular alertasStockBajo[]",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 876,
+            "end": 881,
+            "anchor": "$nuevoStock < 20"
+          },
+          "step": "p07.18"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(UPDATE productos SET stock=:nuevoStock WHERE id_producto=:id_producto)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 885,
+            "end": 890,
+            "anchor": "$conn->prepare($queryUpdateStockProducto"
+          },
+          "step": "p07.19"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtUpdateStockProducto",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 890,
+            "end": 890,
+            "anchor": "$stmtUpdateStockProducto"
+          },
+          "step": "p07.20"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue(:id_producto,$idProducto); :nuevoStock=$nuevoStock; execute()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 893,
+            "end": 896,
+            "anchor": "$stmtUpdateStockProducto ->execute()"
+          },
+          "step": "p07.21"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Modificar_Stock retorna {status:true,msj:'Exito!'} al detalle; comprobar resStock.status",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 898,
+            "end": 899,
+            "anchor": "return['status' => true"
+          },
+          "step": "p07.22"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Registrar_Detalle_Pedido retorna {status:true,msj:'Exito!'} a Registrar_Pedido",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 658,
+            "end": 659,
+            "anchor": "return['status' => true"
+          },
+          "step": "p07.23"
+        },
+        {
+          "kind": "note",
+          "text": "Si falla cualquier detalle o stock, Registrar_Pedido hace rollBack() y retorna $resDetalle. PDOException en cada helper se convierte en errorConsulta($e). No hay commit por fila.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 282,
+            "end": 285,
+            "anchor": "return $resDetalle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "08 · Cuenta y confirmación",
+      "lanes": [
+        [
+          "a",
+          "PedidoController.php\nllamador del modelo"
+        ],
+        [
+          "m",
+          "modelo : Pedido"
+        ],
+        [
+          "d",
+          "PDO negocio\nPDOStatement"
+        ]
+      ],
+      "intro": "Precondición: cabecera y todos los detalles/stock terminaron con status=true. La cuenta por cobrar se inserta como parte del pedido; no representa un pago realizado.",
+      "rows": [
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$resCuenta=Registrar_Cuenta_X_Cobrar($conn,$idPedido)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 288,
+            "end": 289,
+            "anchor": "$this->Registrar_Cuenta_X_Cobrar($conn, $idPedido)"
+          },
+          "step": "p08.01"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "getPedidoData('fecha') → $fecha; (int)getPedidoData('credito') → $dias",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 771,
+            "end": 773,
+            "anchor": "$dias = (int)$this->getPedidoData('credito')"
+          },
+          "step": "p08.02"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "new DateTime($fecha); add(new DateInterval('P'.$dias.'D')); format('Y-m-d') → $vencimiento",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 775,
+            "end": 778,
+            "anchor": "$fechaInicio->add(new DateInterval("
+          },
+          "step": "p08.03"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$estado='Por Pagar'",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 779,
+            "end": 780,
+            "anchor": "$estado = \"Por Pagar\""
+          },
+          "step": "p08.04"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "prepare(INSERT cuenta_x_cobrar: id_pedido,id_cliente,monto_total,saldo_pendiente,fecha_emision,fecha_vencimiento,estado_cuenta)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 783,
+            "end": 786,
+            "anchor": "$conn->prepare($queryInsertCuenta)"
+          },
+          "step": "p08.05"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "$stmtInsertCuenta",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 786,
+            "end": 786,
+            "anchor": "$stmtInsertCuenta ="
+          },
+          "step": "p08.06"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "bindValue ×7: idPedido, cliente, total como monto y saldo, fecha, vencimiento y estado",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 788,
+            "end": 794,
+            "anchor": "bindValue(':saldo', $this->getPedidoData('total'))"
+          },
+          "step": "p08.07"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "execute()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 796,
+            "end": 796,
+            "anchor": "$stmtInsertCuenta->execute()"
+          },
+          "step": "p08.08"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "Registrar_Cuenta_X_Cobrar retorna {status:true,msj:'Exito!'}; PDOException → errorConsulta",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 798,
+            "end": 802,
+            "anchor": "$this->errorConsulta($e)"
+          },
+          "step": "p08.09"
+        },
+        {
+          "kind": "start",
+          "text": "break [resCuenta.status=false]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "rollBack() de toda la transacción de negocio",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 290,
+            "end": 291,
+            "anchor": "$conn->rollBack()"
+          },
+          "step": "p08.10"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "a",
+          "text": "return $resCuenta",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 292,
+            "end": 292,
+            "anchor": "return $resCuenta"
+          },
+          "step": "p08.11"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "commit()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 295,
+            "end": 296,
+            "anchor": "$conn->commit()"
+          },
+          "step": "p08.12"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "m",
+          "text": "Transacción confirmada; retorno PDO no se comprueba",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 296,
+            "end": 296,
+            "anchor": "$conn->commit()"
+          },
+          "step": "p08.13"
+        },
+        {
+          "kind": "start",
+          "text": "alt [alertasStockBajo no vacío]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$notif={tipo:'alerta',titulo:'Stock Bajo',alcance:'especifico',descripcion:productos con stock crítico}",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 299,
+            "end": 307,
+            "anchor": "'alcance' => 'especifico'"
+          },
+          "step": "p08.14"
+        },
+        {
+          "kind": "else",
+          "text": "else [sin alertas]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "$notif={tipo:'info',titulo:'Nuevo pedido',alcance:'global',descripcion:pedido registrado}",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 308,
+            "end": 315,
+            "anchor": "'titulo' => 'Nuevo pedido'"
+          },
+          "step": "p08.15"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "a",
+          "text": "return ['status'=>true,'msj'=>'Pedido guardado exitosamente.','notif'=>$notif]",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 317,
+            "end": 318,
+            "anchor": "Pedido guardado exitosamente."
+          },
+          "step": "p08.16"
+        },
+        {
+          "kind": "note",
+          "text": "No retorna idPedido, data ni código HTTP JSON en este flujo web. El dato notif se conserva en el contrato porque existe en el código; no se detalla el módulo externo de notificaciones. Seguir en 09.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 318,
+            "end": 318,
+            "anchor": "'notif' => $notif"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "09 · Respuesta, bitácora y regreso",
+      "lanes": [
+        [
+          "n",
+          "Navegador"
+        ],
+        [
+          "c",
+          "PedidoController.php"
+        ],
+        [
+          "b",
+          "bitacora : Bitacora"
+        ],
+        [
+          "d",
+          "PDO seguridad\nPDOStatement"
+        ]
+      ],
+      "intro": "Registrar_Pedido ya terminó. En éxito, el COMMIT de negocio precede al mensaje, la bitácora y la llamada de notificación. No hay una transacción conjunta entre negocio y seguridad.",
+      "rows": [
+        {
+          "kind": "start",
+          "text": "alt [resultado.status === true]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "setSuccess(resultado['msj']); $_SESSION['vaciar_carrito']=true",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 353,
+            "end": 356,
+            "anchor": "$_SESSION['vaciar_carrito'] = true"
+          },
+          "step": "p09.01"
+        },
+        {
+          "kind": "note",
+          "text": "setSuccess asigna message_type='success' y message en sesión. setError usa message_type='danger'. Son mensajes de la siguiente página, no una respuesta JSON.",
+          "evidence": {
+            "file": "components/utils.php",
+            "start": 4,
+            "end": 16,
+            "anchor": "$_SESSION['message_type'] = 'success'"
+          }
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "registrarBitacora('Agregar', null, $pedido_json)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 357,
+            "end": 358,
+            "anchor": "registrarBitacora('Agregar', null, $pedido_json)"
+          },
+          "step": "p09.02"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "b",
+          "text": "new Bitacora(); parent::__construct() reutiliza las conexiones",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 22,
+            "end": 25,
+            "anchor": "parent::__construct()"
+          },
+          "step": "p09.03"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "Fecha actual; usuario de sesión (fallback JWT); decodificar datos; construir descripción",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1266,
+            "end": 1356,
+            "anchor": "$datosNuevos = json_decode($datosNuevos, true)"
+          },
+          "step": "p09.04"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "$bitacora_json = json_encode([\nid_usuario, modulo='Pedidos', accion,\ndescripcion, fecha]); accion='Agregar'",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1358,
+            "end": 1365,
+            "anchor": "$bitacora_json = json_encode(["
+          },
+          "step": "p09.05"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "b",
+          "text": "manejarAccion('registrar',$bitacora_json)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1367,
+            "end": 1368,
+            "anchor": "$bitacora->manejarAccion('registrar', $bitacora_json)"
+          },
+          "step": "p09.06"
+        },
+        {
+          "kind": "message",
+          "a": "b",
+          "b": "b",
+          "text": "setBitacoraData(): JSON; rechazar valores empty; validarJsonDinamico(...,bitacora); asignar",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 29,
+            "end": 63,
+            "anchor": "$this->validarJsonDinamico($bitacora_json, 'bitacora')"
+          },
+          "step": "p09.07"
+        },
+        {
+          "kind": "message",
+          "a": "b",
+          "b": "b",
+          "text": "Si validación válida → Registrar_Bitacora(); $conn=self::$connSeguridad",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 96,
+            "end": 109,
+            "anchor": "$this->Registrar_Bitacora()"
+          },
+          "step": "p09.08"
+        },
+        {
+          "kind": "message",
+          "a": "b",
+          "b": "d",
+          "text": "prepare(INSERT bitacoras id_usuario,modulo,accion,descripcion,fecha_bitacora)",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 204,
+            "end": 211,
+            "anchor": "$conn->prepare($query)"
+          },
+          "step": "p09.09"
+        },
+        {
+          "kind": "message",
+          "a": "d",
+          "b": "b",
+          "text": "$stmt",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 211,
+            "end": 211,
+            "anchor": "$stmt ="
+          },
+          "step": "p09.10"
+        },
+        {
+          "kind": "message",
+          "a": "b",
+          "b": "d",
+          "text": "bindValue ×5 usando getBitacoraData(usuario,modulo,accion,descripcion,fecha); execute()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 213,
+            "end": 221,
+            "anchor": "if ($stmt->execute())"
+          },
+          "step": "p09.11"
+        },
+        {
+          "kind": "message",
+          "a": "b",
+          "b": "c",
+          "text": "Array status/msj; registrarBitacora no devuelve ni comprueba este resultado",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Bitacora.php",
+            "start": 223,
+            "end": 235,
+            "anchor": "Bitacora Registrado con exito."
+          },
+          "step": "p09.12"
+        },
+        {
+          "kind": "note",
+          "text": "Si setBitacoraData falla, manejarAccion devuelve ese error antes del INSERT. Registrar() no observa el status de bitácora. El COMMIT del pedido ya ocurrió.",
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1367,
+            "end": 1369,
+            "anchor": "$bitacora->manejarAccion('registrar', $bitacora_json)"
+          }
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "registrarBitacora() termina sin return explícito → null; continuar Registrar()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 1367,
+            "end": 1369,
+            "anchor": "$bitacora->manejarAccion('registrar', $bitacora_json)"
+          },
+          "step": "p09.13"
+        },
+        {
+          "kind": "note",
+          "text": "Llamada real fuera del alcance: $data_notificacion=$resultado['notif']; registrarNotificacion($data_notificacion). Se conserva su posición, sin desarrollar su módulo.",
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 359,
+            "end": 362,
+            "anchor": "registrarNotificacion($data_notificacion)"
+          }
+        },
+        {
+          "kind": "else",
+          "text": "else [resultado.status no es true]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "setError(resultado['msj'])",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 364,
+            "end": 366,
+            "anchor": "setError($resultado['msj'])"
+          },
+          "step": "p09.14"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "Location: index.php?url=pedidos; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 367,
+            "end": 370,
+            "anchor": "header('Location: index.php?url=pedidos')"
+          },
+          "step": "p09.15"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "Éxito sin excepción: Location: index.php?url=pedidos; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 378,
+            "end": 381,
+            "anchor": "header('Location: index.php?url=pedidos')"
+          },
+          "step": "p09.16"
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "c",
+          "text": "Nueva petición HTTPS GET url=pedidos; consultar listado y renderizar vista (ref externo)",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 107,
+            "end": 109,
+            "anchor": "Consultar()"
+          },
+          "step": "p09.17"
+        },
+        {
+          "kind": "note",
+          "text": "Efecto posterior en vista si vaciarCarritoFlag: quitar carrito_usuario de localStorage; actualizar contador y aviso visual; POST limpiar_bandera_carrito → unset bandera; JSON {status:true}. No es un nuevo registro de pedido.",
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 365,
+            "end": 387,
+            "anchor": "localStorage.removeItem"
+          }
+        },
+        {
+          "kind": "message",
+          "a": "n",
+          "b": "c",
+          "text": "HTTPS POST action=limpiar_bandera_carrito (solo si bandera activa)",
+          "ret": false,
+          "evidence": {
+            "file": "app/views/pedidosView.php",
+            "start": 381,
+            "end": 387,
+            "anchor": "action=limpiar_bandera_carrito"
+          },
+          "step": "p09.18"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "unset($_SESSION['vaciar_carrito']); JSON ['status'=>true]; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 670,
+            "end": 676,
+            "anchor": "unset($_SESSION['vaciar_carrito'])"
+          },
+          "step": "p09.19"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "10 · Errores y fin de la petición",
+      "lanes": [
+        [
+          "n",
+          "Navegador"
+        ],
+        [
+          "c",
+          "Controlador / código PHP"
+        ],
+        [
+          "m",
+          "Pedido / Conexion\nsegún etapa"
+        ],
+        [
+          "d",
+          "PDO negocio"
+        ]
+      ],
+      "intro": "Alternativas de error; no se ejecutan todas seguidas. Los casos se agrupan por etapa. Fin de transacción y fin de conexión son hechos distintos.",
+      "rows": [
+        {
+          "kind": "start",
+          "text": "alt [fallo al abrir conexión antes de Registrar_Pedido]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "crearConexion captura PDOException o InvalidArgumentException",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 54,
+            "end": 59,
+            "anchor": "PDOException | \\InvalidArgumentException"
+          },
+          "step": "p10.01"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "c",
+          "text": "WEB: falloConexion($e); error_log; http_response_code(500); die(mensaje genérico)",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 62,
+            "end": 66,
+            "anchor": "http_response_code(500)"
+          },
+          "step": "p10.02"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "HTTP 500; no llega al try de Registrar()",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 65,
+            "end": 66,
+            "anchor": "Error de conexión con la base de datos."
+          },
+          "step": "p10.03"
+        },
+        {
+          "kind": "note",
+          "text": "En CLI se relanza la excepción. Esta entrega compara el flujo WEB; no ejecutó aperturas contra las bases de datos.",
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 55,
+            "end": 58,
+            "anchor": "PHP_SAPI === 'cli'"
+          }
+        },
+        {
+          "kind": "else",
+          "text": "else [validación previa o retorno status=false]"
+        },
+        {
+          "kind": "note",
+          "text": "Sesión → login (02); permiso → 403 (03); campos/trait → mensaje y pedidos (04/09). Ya dentro de la transacción: cajas, tasa, total, detalle/stock o cuenta false → rollBack y return del error (05–08)."
+        },
+        {
+          "kind": "else",
+          "text": "else [PDOException durante Registrar_Pedido]"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "d",
+          "text": "inTransaction(); si true, rollBack()",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 319,
+            "end": 323,
+            "anchor": "$conn->inTransaction()"
+          },
+          "step": "p10.04"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "m",
+          "text": "errorConsulta($e): error_log(detalle); array genérico status=false",
+          "ret": false,
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 22,
+            "end": 25,
+            "anchor": "Error al procesar la solicitud."
+          },
+          "step": "p10.05"
+        },
+        {
+          "kind": "message",
+          "a": "m",
+          "b": "c",
+          "text": "return $this->errorConsulta($e)",
+          "ret": true,
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 325,
+            "end": 326,
+            "anchor": "return $this->errorConsulta($e)"
+          },
+          "step": "p10.06"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "setError; redirección pedidos; exit()",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 364,
+            "end": 370,
+            "anchor": "setError($resultado['msj'])"
+          },
+          "step": "p10.07"
+        },
+        {
+          "kind": "else",
+          "text": "else [Exception alcanza el try del controlador, incluso después de commit]"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "c",
+          "text": "error_log('Error al registrar pedido...'); setError('Error en operacion.')",
+          "ret": false,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 372,
+            "end": 376,
+            "anchor": "setError('Error en operacion.')"
+          },
+          "step": "p10.08"
+        },
+        {
+          "kind": "message",
+          "a": "c",
+          "b": "n",
+          "text": "Location pedidos; exit(); no hay rollBack explícito en este catch",
+          "ret": true,
+          "evidence": {
+            "file": "app/controllers/PedidoController.php",
+            "start": 378,
+            "end": 381,
+            "anchor": "header('Location: index.php?url=pedidos')"
+          },
+          "step": "p10.09"
+        },
+        {
+          "kind": "end"
+        },
+        {
+          "kind": "note",
+          "text": "LÍMITE: el catch del modelo solo captura PDOException; el controlador captura Exception, no todos los Throwable. No hay finally que revierta explícitamente otras excepciones. Una excepción posterior al commit no deshace el pedido.",
+          "evidence": {
+            "file": "app/models/Pedido.php",
+            "start": 319,
+            "end": 327,
+            "anchor": "catch (PDOException $e)"
+          }
+        },
+        {
+          "kind": "note",
+          "text": "CIERRE: no existe método de cierre ni __destruct en Pedido/Conexion. commit/rollBack terminan la transacción; no asignan null a las conexiones. La liberación al finalizar la petición es el comportamiento esperado de PHP/PDO, no una llamada observada en estas clases.",
+          "evidence": {
+            "file": "app/models/Conexion.php",
+            "start": 12,
+            "end": 20,
+            "anchor": "protected static ?PDO $connNegocio = null"
+          }
+        },
+        {
+          "kind": "note",
+          "text": "SEGURIDAD OBSERVADA: sesión, permiso, asociación de cliente Usuario a su sesión, validaciones del trait, precios recalculados, prepare/bindValue, transacción y FOR UPDATE. Ausentes en el recorrido: Firebase, cifrado de campos y csrfValido() en Registrar(). No se afirma TLS activo solo por ver headers o un DSN."
+        }
+      ]
+    }
+  ]
+}
